@@ -227,7 +227,7 @@ function vn(x,y){const xi=Math.floor(x),yi=Math.floor(y),fx=sm(x-xi),fy=sm(y-yi)
 // Ağaç, kaya, çalı, tezgah, ateş, kulübe gibi her nesnenin blokları (o.vox) ayrı önbelleklenir; bir nesne değişince yalnızca onun
 // dokunduğu 32x32 blokluk parçalar (chunk) yeniden çizilir.
 const H32=(x,y,k)=>{let h=(x*374761393+y*668265263+k*1442695041)|0;h=Math.imul(h^(h>>>13),1274126177);h^=h>>>16;return(h>>>0)/4294967296;};
-let dpT=0,depots=[],dgroups=[],furns=[],rockO=null,npcs=[],tiles,plants,rock,rockId,trees=[],tables=[],fires=[],chests=[],huts=[],nests=[],ROCKS=[],tilled=0;
+let corpses=[],dpT=0,depots=[],dgroups=[],furns=[],rockO=null,npcs=[],tiles,plants,rock,rockId,trees=[],tables=[],fires=[],chests=[],huts=[],nests=[],ROCKS=[],tilled=0;
 class Tile{constructor(tx,ty){this.tx=tx;this.ty=ty;this.axis=0;this.last=-99;this.finds=0;this.fresh=true;this.active=false;
   this.tree=null;this.table=null;this.fire=null;this.chest=null;this.hut=null;this.nest=null;this.blocked=false;this.tilled=false;this.plants=[];this.rock=0;this._l=null;}
   get list(){if(!this._l){this._l=[];for(let by=0;by<8;by++)for(let bx=0;bx<8;bx++){const x=this.tx*8+bx,y=this.ty*8+by;
@@ -247,7 +247,7 @@ function newField(){
   seed=11;
   tiles=[...Array(N)].map((_,ty)=>[...Array(N)].map((_,tx)=>new Tile(tx,ty)));
   for(const c of chunks){c.objs.clear();c.b=[];c.bd=true;c.dirty=true;}
-  plants=[];trees=[];tables=[];fires=[];chests=[];huts=[];npcs=[];furns=[];crops=[];wells=[];wetTiles.clear();deer=[];spears=[];berries=[];depots=[];dgroups=[];nests=[];ROCKS=[];
+  plants=[];trees=[];tables=[];fires=[];chests=[];huts=[];npcs=[];furns=[];crops=[];wells=[];wetTiles.clear();deer=[];spears=[];berries=[];depots=[];dgroups=[];corpses=[];nests=[];ROCKS=[];
   rock=new Int8Array(S*S);rockId=new Uint8Array(S*S);
   const occ=new Uint8Array(N*N),SX=N>>1,SY=N>>1;
   const free=(tx,ty,w,h,m)=>{for(let y=ty-m;y<ty+h+m;y++)for(let x=tx-m;x<tx+w+m;x++){if(x<1||y<1||x>=N-1||y>=N-1||occ[y*N+x])return false;}return true;};
@@ -1217,11 +1217,12 @@ function nightIn(n){const h=n.hut;
 function npcDie(n){const h=n.hut;h.lit=false;h.npc=null;npcs.splice(npcs.indexOf(n),1);if(npcO===n){npcO=null;renderNpc();}
   const d=doorOf(h);for(const[k,v]of Object.entries(n.carry))if(v>0)spawnItem(k,d.x,d.y,2,false,v);
   for(const t of n.tools)spawnItem(t.id,d.x,d.y,2,false,1,MAXD[t.id]?[t.dur]:null);
+  corpses.push({x:d.x,y:d.y+3,ang:Math.PI/2+(rnd()-.5)*.8,t0:clockT,who:{name:n.name,look:n.look,pal:n.pal,job:n.job},ht:[h.tx,h.ty]}); // ceset 1 gün kapının önünde yatar
   texts.push({x:d.x,y:d.y,t:n.name+' açlıktan öldü',life:4,col:'#ff8a7a'});toast(n.name+' açlıktan öldü');
-  spawnNpc(h,n.name);} // boşalan kulübeye yeni biri taşınır, sabah kapıda iş bekler
+} // ceset kalktıktan sonra boşalan kulübeye yeni biri taşınır
 function npcNeeds(n){const hg=n.hungry||0;if(hg>=7)return`Açlıktan ölüyor (${hg} gündür aç, %90 yavaş; ${9-hg} gün kaldı)`;
   if(n.spd==null||n.spd===1)return'';const m=[];if(!n.fire)m.push('ateş yakamadı');if(!n.fed)m.push('yemek yiyemedi');
-  return`Dün gece ${m.join(', ')}: %${Math.round((1-n.spd)*100)} yavaş`+(hg>=3?` · ${hg} gündür aç`:'');}
+  return`Dün gece ${m.join(', ')}: %${Math.round((1-n.spd)*100)} yavaş`+(hg>=1?` · ${hg} gündür aç`:'');}
 
 // ---------- ekin ----------
 // Çapalanmış kareye patates ya da soğan ekilir; CROP_DAYS oyun gününde olgunlaşır ve 4-6 ürün verir
@@ -1255,6 +1256,8 @@ function harvest(c){const T=tiles[c.ty][c.tx],n=c.type==='onion'?4:3+(rnd()*3|0)
 let cropT=0;
 let cropDay=-1;
 function cropTick(dt){if((cropT-=dt)>0)return;cropT=1;
+  corpses=corpses.filter(c=>{if(clockT-c.t0<DAY)return true; // ceset 1 gün sonra kaybolur; o zaman kulübeye yeni biri taşınır
+    const h=c.ht&&huts.find(q=>q.tx===c.ht[0]&&q.ty===c.ht[1]&&q.done&&!q.npc);if(h){const m=spawnNpc(h,c.who.name);if(h.kind==='lodge'&&m)m.job='forest';}return false;});
   for(const o of berries)if(!o.n&&o.empty!=null&&clockT-o.empty>=BERRY_DAYS*DAY){o.n=4;o.empty=null;upd(o);} // böğürtlenler 7 günde yeniden olur
   if(dayNo()!==cropDay&&cropDay>=0)for(let k=0,tr=0;k<2&&tr<300;tr++){const tx=2+(rnd()*(N-4)|0),ty=2+(rnd()*(N-4)|0),T=tiles[ty][tx];if(walkTile(tx,ty)&&!T.plants.length&&!T.tree&&!T.hut&&!T.road&&!T.pad&&!T.entry&&!T.crop&&!T.berry&&!T.tilled&&!T.flowery){T.flowery=true;markDirty(tx,ty);k++;}} // arada yeni çiçekli kareler belirir
   for(const t of trees)if(t.planted&&t.state==='up'&&t.g<1){t.g=clamp((clockT-t.t0)/(TREE_DAYS*DAY),0,1);const st=Math.floor(t.g*10);if(st!==t.st){t.st=st;upd(t);}} /* fidanlar 7 günde büyük ağaç olur */
@@ -1956,6 +1959,8 @@ function draw(){
     if(n.swing){const b=Math.sin(Math.PI*clamp((n.swing.t-.1)/.34,0,1))*(.7+n.swing.lunge*.6);nx+=Math.cos(n.ang)*b;ny+=Math.sin(n.ang)*b;}
     const G=[Math.cos(n.ang),Math.sin(n.ang)],H=[-G[1],G[0]];
     for(const[f,s,z,c]of charVoxels(n))D.rbox(nx+G[0]*f+H[0]*s,ny+G[1]*f+H[1]*s,1+z,1,G,c);}
+  for(const c of corpses){if(!c.V)c.V=charVoxels({...c.who,carry:{},tools:[],ang:0});const G=[Math.cos(c.ang),Math.sin(c.ang)],H=[-G[1],G[0]];
+    for(const[f,s,z,col]of c.V)D.rbox(c.x+G[0]*(z-5)+H[0]*s,c.y+G[1]*(z-5)+H[1]*s,1+(f+1.5)*.9,1,G,col.map(v=>v*.82));} // sırtüstü yatar: boy yere, yüz göğe
   const cube=(x,y,z,c,w,al=255)=>D.box(x-w/2,y-w/2,z-w/2,z+w/2,c,w,al);
   for(const t of trees)if(t.state==='falling'&&t.fv){const[ux,uy]=t.u,th=Math.PI/2*.97*t.fallT*t.fallT,co=Math.cos(th),si=Math.sin(th),px=t.x+1+ux,py=t.y+1+uy,pz=NOTCH[1]+1;
     for(const[x,y,z,c]of t.fv){const dx=x+.5-px,dy=y+.5-py,dz=z+.5-pz,al=dx*ux+dy*uy,qx=dx-al*ux,qy=dy-al*uy,na=al*co+dz*si,nz=-al*si+dz*co;
@@ -2025,11 +2030,10 @@ function draw(){
   for(const n of npcs){if(!n.visible)continue;const[hx,hy]=P(n.x,n.y,n.sitting?15:18);
     if(n.alert){const r=Math.max(9,a*2.2);ctx.fillStyle='#ffd34a';ctx.strokeStyle='#5b4113';ctx.lineWidth=2;ctx.beginPath();ctx.arc(hx,hy-r,r,0,Math.PI*2);ctx.fill();ctx.stroke();
       ctx.fillStyle='#2b1d0c';ctx.font=`900 ${r*1.5|0}px system-ui,sans-serif`;ctx.fillText('!',hx,hy-r*.45);}
-    if((n.hungry||0)>=3){const dying=n.hungry>=7,t=dying?'Açlıktan ölüyor':'Acıktım',fs=Math.max(11,a*2)|0,oy=n.alert?Math.max(9,a*2.2)*2+6:0; // açlık balonu
-      ctx.font=`700 ${fs}px system-ui,sans-serif`;const w=ctx.measureText(t).width+12,bx=hx-w/2,by=hy-oy-fs-14;
-      ctx.fillStyle=dying?'#b8322a':'#e8873a';ctx.strokeStyle='#3a1610';ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(bx,by,w,fs+8,6);ctx.fill();ctx.stroke();
-      ctx.fillStyle='#fff';ctx.fillText(t,hx,by+fs+3);}
+    if((n.hungry||0)>=1){const dying=n.hungry>=7,r=Math.max(9,a*2.2),oy=n.alert?r*2+6:0,sh=dying&&now%1.6<.4?Math.sin(now*70)*r*.18:0; // açlık: sarı (aç) ya da kırmızı ve ara ara titreyen (ölüyor) yuvarlakta çatal bıçak
+      hungerIcon(hx+sh,hy-oy-r,r,dying);}
     if(npcO===n||pick&&pick.npc===n){ctx.font=`700 ${Math.max(12,a*2.4)|0}px "Pixelify Sans",system-ui,sans-serif`;ctx.fillStyle='#bfe8ff';ctx.fillText(n.name,hx,hy-(n.alert?a*5:a));}}
+  for(const c of corpses){const[kx,ky]=P(c.x,c.y,9);skullIcon(kx,ky+Math.sin(now*2)*2,Math.max(9,a*2.2));}
   const sel=npcO||(pick&&pick.npc);
   if(sel){const WK=sel.job&&JOBS[sel.job].worker;for(const[B,col,lab]of[[sel.toolBox,'#7cc6ea',WK?'Yemek':'Meslek'],[sel.prodBox,'#8ef07a',WK?'Odun':'Ürün']]){if(!boxOk(B))continue;
     for(const c of B.depot?B.cells:[B]){poly(ctx,diamond(P,c.tx*8,c.ty*8,8,1));ctx.strokeStyle=col;ctx.lineWidth=Math.max(1.5,a*.4);ctx.stroke();}
@@ -2042,6 +2046,17 @@ function draw(){
     chestEl.style.left=clamp(px-w/2,6,VW-w-6)+'px';chestEl.style.top=Math.max(60,Math.min(py-h-12,VH-h-170))+'px';}
 }
 
+function hungerIcon(x,y,r,dying){ctx.save();ctx.fillStyle=dying?'#d23a2e':'#ffd34a';ctx.strokeStyle=dying?'#4a0e0a':'#5b4113';ctx.lineWidth=2;
+  ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();ctx.stroke();const k=dying?'#fff':'#3a2a10';ctx.strokeStyle=k;ctx.fillStyle=k;ctx.lineCap='round';ctx.lineWidth=Math.max(1.5,r*.13);
+  const fx=x-r*.3,kx=x+r*.3,t=y-r*.55,b=y+r*.58;
+  ctx.beginPath();ctx.moveTo(fx,y-r*.05);ctx.lineTo(fx,b);for(const dx of[-.2,0,.2]){ctx.moveTo(fx+dx*r,t);ctx.lineTo(fx+dx*r,y-r*.12);}ctx.moveTo(fx-r*.2,y-r*.12);ctx.lineTo(fx+r*.2,y-r*.12);ctx.stroke(); // çatal
+  ctx.beginPath();ctx.moveTo(kx,t);ctx.quadraticCurveTo(kx+r*.28,y-r*.2,kx+r*.04,y+r*.02);ctx.lineTo(kx,y+r*.02);ctx.closePath();ctx.fill();ctx.beginPath();ctx.moveTo(kx,y);ctx.lineTo(kx,b);ctx.stroke(); // bıçak
+  ctx.restore();}
+function skullIcon(x,y,r){ctx.save();ctx.fillStyle='#f2efe6';ctx.strokeStyle='#2a2520';ctx.lineWidth=2;
+  ctx.beginPath();ctx.arc(x,y-r*.15,r*.85,Math.PI,0);ctx.lineTo(x+r*.85,y+r*.2);ctx.lineTo(x+r*.5,y+r*.35);ctx.lineTo(x+r*.5,y+r*.8);ctx.lineTo(x-r*.5,y+r*.8);ctx.lineTo(x-r*.5,y+r*.35);ctx.lineTo(x-r*.85,y+r*.2);ctx.closePath();ctx.fill();ctx.stroke();
+  ctx.fillStyle='#2a2520';for(const sx of[-1,1]){ctx.beginPath();ctx.ellipse(x+sx*r*.33,y-r*.08,r*.22,r*.26,0,0,Math.PI*2);ctx.fill();}
+  ctx.beginPath();ctx.moveTo(x,y+r*.12);ctx.lineTo(x-r*.1,y+r*.32);ctx.lineTo(x+r*.1,y+r*.32);ctx.closePath();ctx.fill();
+  ctx.lineWidth=1.5;for(const dx of[-.25,0,.25]){ctx.beginPath();ctx.moveTo(x+dx*r,y+r*.5);ctx.lineTo(x+dx*r,y+r*.8);ctx.stroke();}ctx.restore();}
 // ---------- envanter ----------
 const barEl=document.getElementById('bar'),toastEl=document.getElementById('toast');let toastT=null;
 function icon(id){
@@ -2295,6 +2310,7 @@ function saveGame(){if(noSave||!tiles)return;try{
     hu:huts.map(h=>({tools:h.tools||null,pile:h.pile||0,k:h.kind,rot:h.rot||0,tx:h.tx,ty:h.ty,prog:h.prog,done:h.done,slots:h.slots||null,lit:!!h.lit})),
     np:npcs.map(n=>({name:n.name,hut:idxOf(huts,n.hut),x:n.x,y:n.y,ang:n.ang,pal:n.pal,job:n.job,tb:idxOf(chests,n.toolBox),pb:idxOf(chests,n.prodBox),tbd:n.toolBox&&n.toolBox.depot?[n.toolBox.cells[0].tx,n.toolBox.cells[0].ty]:null,pbd:n.prodBox&&n.prodBox.depot?[n.prodBox.cells[0].tx,n.prodBox.cells[0].ty]:null,
       look:n.look,replant:!!n.replant,hungry:n.hungry||0,arriving:!!n.arriving,thrown:n.thrown||null,tools:n.tools,carry:n.carry,home:n.home,visible:n.visible,alert:n.alert,fire:n.fire,fed:n.fed,spd:n.spd,hc:n.hc||0,task:n.task})),
+    co:corpses.map(c=>[c.x,c.y,c.ang,c.t0,c.who,c.ht]),
     dp:depots.map(c=>[c.tx,c.ty,c.item,c.allow]),
     it:items.map(i=>[i.type,i.x,i.y,i.n||1,i.dur||null])};
   const js=JSON.stringify(D);D.savedAt=Date.now();
@@ -2330,6 +2346,7 @@ function loadGame(D0){let D=D0;if(!D)try{D=JSON.parse(localStorage.getItem(SAVE_
   for(const[tx,ty,fuel,b]of D.fi){const o=oPut('campfire',tx,ty);o.fuel=fuel;o.burned=!!b;reg(o);}
   for(const[tx,ty,sl]of D.ce){const o=oPut('chest',tx,ty);o.slots=sl;reg(o);}
   for(const[tx,ty,it,al]of D.dp||[])makeDepotCell(tx,ty,it,al);regroupDepots();
+  corpses=(D.co||[]).map(([x,y,ang,t0,who,ht])=>({x,y,ang,t0,who,ht}));
   {const r=D.rd||[];for(let k=0;k<r.length;k+=2){const T=tiles[r[k+1]][r[k]];T.road=true;}}
   if(D.be){for(const o of berries){tiles[o.ty][o.tx].berry=null;o.gen=()=>[];upd(o);}berries=[];for(const[tx,ty,n,e]of D.be){makeBerry(tx,ty,n,e);updTile(tx,ty);}}
   if(D.fw){for(let ty=0;ty<N;ty++)for(let tx=0;tx<N;tx++)tiles[ty][tx].flowery=false;for(const[tx,ty,f,sr]of D.fw){const T=tiles[ty][tx];T.flowery=!!f;if(sr!=null)T.srch=sr;}}
