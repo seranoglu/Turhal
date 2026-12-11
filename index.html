@@ -23,6 +23,15 @@ button{font:inherit;color:var(--ink);background:#26363f;border:1px solid rgba(25
 button:active{background:#35505c}
 button:focus-visible{outline:2px solid var(--hay);outline-offset:2px}
 </style>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Turhal">
+<meta name="application-name" content="Turhal">
+<meta name="theme-color" content="#3f7a2a">
 </head>
 <body>
 <canvas id="c"></canvas><canvas id="ov"></canvas>
@@ -52,6 +61,15 @@ button:focus-visible{outline:2px solid var(--hay);outline-offset:2px}
 #set input{appearance:none;-webkit-appearance:none;width:46px;height:28px;border-radius:14px;background:#33434c;position:relative;flex:none;cursor:pointer;margin:0;transition:background .15s}
 #set input::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#f3ecd8;transition:transform .15s}
 #set input:checked{background:#b98a2f}#set input:checked::after{transform:translateX(18px)}
+#set .vol{cursor:default}#set .vol span{flex:1}
+#set input[type=range]{width:130px;height:28px;background:transparent;border-radius:0;touch-action:pan-x}
+#set input[type=range]::after{content:none}
+#set input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#b98a2f var(--p,45%),#33434c var(--p,45%))}
+#set input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:#33434c}#set input[type=range]::-moz-range-progress{height:6px;border-radius:3px;background:#b98a2f}
+#set input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:24px;margin-top:-9px;border-radius:50%;background:#f3ecd8;border:none}
+#set input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#f3ecd8;border:none}
+#set input[type=range]:disabled{opacity:.4}
+#mvolv{width:30px;text-align:right;font-size:13px;font-variant-numeric:tabular-nums;opacity:.85}
 #set input:focus-visible{outline:2px solid var(--hay);outline-offset:2px}
 #set .seg{display:flex;gap:4px;flex:none}#set .seg button{min-height:36px;min-width:0;padding:0 10px;font-size:13px}#set .seg button.on{border-color:var(--hay);background:#3a3420;color:var(--hay)}
 #set .danger{width:100%;margin-top:8px;background:#7a2a20;border-color:#d4604c}
@@ -77,6 +95,8 @@ button:focus-visible{outline:2px solid var(--hay);outline-offset:2px}
 </div>
 <div id="set" class="panel" aria-label="Ayarlar"><header><h2>Ayarlar</h2><button id="sclose" aria-label="Kapat">×</button></header>
   <label class="row"><span><b>Hile modu</b><small>İnşa ve üretim malzeme harcamadan, bedava yapılır.</small></span><input type="checkbox" id="cheat"></label>
+  <label class="row"><span><b>Müzik</b></span><input type="checkbox" id="music"></label>
+  <div class="row vol"><span><b>Ses</b></span><input type="range" id="mvol" min="0" max="100" step="1" aria-label="Müzik sesi"><output id="mvolv">45</output></div>
   <div class="row" id="lang"><span><b>Dil</b></span><div class="seg"><button data-l="tr">Türkçe</button><button data-l="en">English</button></div></div>
   <button id="sday">1 gün geçir</button>
   <button id="ssave">Kaydet ve çık</button>
@@ -215,7 +235,7 @@ const EN_JOBS={Oduncu:'Woodcutter',Madenci:'Miner','Toplayıcı':'Gatherer','Çi
 const EN_WORDS={balta:'axe',kazma:'pickaxe',cirit:'javelin',kova:'bucket','kütük':'log',yemek:'food',bal:'honey',et:'meat',lif:'fiber','böğürtlen':'blackberry','taş':'stone',sn:'s'};
 const EN={
 'Bu cihazda ya da tarayıcıda WebGL kapalı olduğu için oyun çizilemiyor. Güncel bir Chrome, Safari ya da Firefox ile açmayı dene.':"WebGL is turned off on this device or browser, so the game can't be drawn. Try an up-to-date Chrome, Safari or Firefox.",
-'Gündüz gece saati':'Day and night clock','İnşa menüsü':'Build menu','İnşa':'Build','Ayarlar':'Settings','Kapat':'Close','Dil':'Language',
+'Gündüz gece saati':'Day and night clock','İnşa menüsü':'Build menu','İnşa':'Build','Ayarlar':'Settings','Kapat':'Close','Dil':'Language','Müzik':'Music','Müzik sesi':'Music volume','Ses':'Volume',
 'Hile modu':'Cheat mode','İnşa ve üretim malzeme harcamadan, bedava yapılır.':'Building and crafting are free and use no materials.',
 '1 gün geçir':'Skip 1 day','Kaydet ve çık':'Save and quit','Oyunu sıfırla':'Reset game','Oyun kaydedildi':'Game saved',
 'Sekmeyi kapatabilirsin. Geri geldiğinde kaldığın yerden devam edersin.':"You can close the tab. When you come back, you'll pick up where you left off.",
@@ -2838,6 +2858,27 @@ for(const b of document.querySelectorAll('#lang button'))b.onclick=()=>setLang(b
 i18nDom();
 {let ws;try{const D=JSON.parse(localStorage.getItem(SAVE_KEY));if(D&&D.v===3)ws=D.ws;}catch(_){}newField(ws);}resetInv();zoom=zt;resize();loadGame();addEventListener('resize',resize);
 setInterval(()=>{if(!paused)saveGame();},10000); // 10 sn'de bir otomatik kayıt
+/* oyun müziği: iki parça (muzik1.mp3, muzik2.mp3) sırayla ve döngüyle çalar. Tarayıcılar sesi ancak ilk dokunuştan sonra başlatır.
+   Ayar localStorage'da saklanır; sekme arka plana geçince durur, dönünce devam eder */
+const MUS=['muzik1.mp3','muzik2.mp3'],musEl=new Audio(),musCb=document.getElementById('music');let musOn=true,musI=0,musStarted=false;
+try{musOn=localStorage.getItem('bt-music')!=='0';}catch(_){}
+const volEl=document.getElementById('mvol'),volV=document.getElementById('mvolv');let musVol=45;
+try{const v=parseInt(localStorage.getItem('bt-vol'),10);if(v>=0&&v<=100)musVol=v;}catch(_){}
+/* iPhone Safari'de audio.volume değiştirilemez; bu yüzden ses düzeyi Web Audio kazanç düğümüyle ayarlanır (ilk dokunuşta kurulur) */
+let musCtx=null,musGain=null;
+const musGraph=()=>{if(musCtx)return;try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;musCtx=new AC();musGain=musCtx.createGain();
+  musCtx.createMediaElementSource(musEl).connect(musGain);musGain.connect(musCtx.destination);musEl.volume=1;musGain.gain.value=musVol/100;}catch(_){musCtx=null;musGain=null;}};
+const setVol=v=>{musVol=v;if(musGain)musGain.gain.value=v/100;else musEl.volume=v/100;volEl.value=v;volV.textContent=v;volEl.style.setProperty('--p',v+'%');};
+volEl.oninput=()=>{setVol(+volEl.value);try{localStorage.setItem('bt-vol',musVol);}catch(_){}if(musOn&&musEl.paused)musPlay();};
+musEl.preload='auto';setVol(musVol);musEl.src=MUS[0];
+musEl.addEventListener('ended',()=>{musI=(musI+1)%MUS.length;musEl.src=MUS[musI];if(musOn&&!document.hidden)musEl.play().catch(()=>{});});
+musEl.addEventListener('error',()=>{musI=(musI+1)%MUS.length;});
+const musPlay=()=>{if(!musOn||document.hidden)return;musGraph();if(musCtx&&musCtx.state!=='running')musCtx.resume().catch(()=>{});musEl.play().then(()=>{musStarted=true;}).catch(()=>{});};
+musCb.checked=musOn;volEl.disabled=!musOn;
+musCb.onchange=()=>{musOn=musCb.checked;volEl.disabled=!musOn;try{localStorage.setItem('bt-music',musOn?'1':'0');}catch(_){}if(musOn)musPlay();else musEl.pause();};
+const musFirst=()=>{if(!musStarted||musEl.paused||(musCtx&&musCtx.state!=='running'))musPlay();};
+for(const ev of['pointerdown','touchend','keydown'])addEventListener(ev,musFirst,{passive:true});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)musEl.pause();else musPlay();});
 addEventListener('pagehide',()=>saveGame());document.addEventListener('visibilitychange',()=>{if(document.hidden)saveGame();});
 let last=performance.now();
 function loop(t){const dt=Math.min(.1,(t-last)/1000);last=t;if(!paused)update(dt);draw();hud();drawClock();requestAnimationFrame(loop);}
