@@ -185,7 +185,7 @@ button:focus-visible{outline:2px solid var(--hay);outline-offset:2px}
 #npcp .jobs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 #npcp .jobs button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;font-size:12.5px;font-weight:600}
 #npcp .jobs button canvas{width:30px;height:30px}
-#npcp .jobs button.on{border-color:var(--hay);background:#3a3420}
+#npcp .jobs button.on{border-color:var(--hay);background:#3a3420}#npcp .jobs button.off{opacity:.42}#npcp .jobs button small{font-size:11px;font-weight:700;color:#cfe3b8;line-height:1}#npcp .jobs button.full small{color:#ff9a7a}
 #npcp .ninfo{font-size:12.5px;opacity:.85;margin:8px 0;min-height:1.4em}
 #npcp .nrep{display:none;align-items:center;gap:8px;font-size:13px;margin:0 0 8px}#npcp .nrep.on{display:flex}#npcp .nrep input{width:20px;height:20px}
 #npcp .boxes{display:flex;justify-content:space-between;gap:8px}#npcp .boxes.b3 .box{padding:5px 6px;font-size:11.5px;gap:4px}#npcp .boxes.b3 .box canvas{width:24px;height:24px}
@@ -257,7 +257,7 @@ button:focus-visible{outline:2px solid var(--hay);outline-offset:2px}
    İngilizce seçiliyse metin yalnızca ekrana yazılırken T() ile çevrilir: önce birebir sözlük, sonra kalıplar,
    sonra ' · ' ve ': ' ile bölünmüş parçalar. */
 let LANG='tr';try{LANG=localStorage.getItem('bt-lang')==='en'?'en':'tr';}catch(_){}
-const EN_NAMES={fish:'Mullet',rod:'Fishing rod',honeycomb:'Honeycomb',bhive:'Beehive',house:'House',honey:'Honey',depot:'Depot',mushroom:'Mushroom',berry:'Blackberry',lodge:"Forester's lodge",forest:'Forester',spear:'Stone javelin',meat:'Raw meat',deer:'Mouflon',road:'Road',well:'Well',bucket:'Wooden bucket',wbucket:'Full bucket',farm:'Farmer',furnace:'Furnace',cu_ore:'Copper ore',fe_ore:'Iron ore',au_ore:'Gold ore',diamond:'Diamond',cu_bar:'Copper ingot',fe_bar:'Iron ingot',au_bar:'Gold ingot',chest:'Chest',fiber:'Fiber',rope:'Rope',hut:'Hut',hoe:'Stone hoe',pick:'Stone pickaxe',axe:'Stone axe',stick:'Stick',table:'Workbench',campfire:'Campfire',log:'Log',plank:'Plank',onion:'Wild onion',potato:'Wild potato',stone:'Stone'};
+const EN_NAMES={fish:'Mullet',rod:'Fishing rod',honeycomb:'Honeycomb',bhive:'Beehive',house:'House',honey:'Honey',depot:'Depot',mushroom:'Mushroom',berry:'Blackberry',lodge:"Forester's lodge",ghut:"Gatherer's hut",fhut:"Fisher's hut",farmhut:"Farmer's hut",hhut:"Hunter's hut",forest:'Forester',spear:'Stone javelin',meat:'Raw meat',deer:'Mouflon',road:'Road',well:'Well',bucket:'Wooden bucket',wbucket:'Full bucket',farm:'Farmer',furnace:'Furnace',cu_ore:'Copper ore',fe_ore:'Iron ore',au_ore:'Gold ore',diamond:'Diamond',cu_bar:'Copper ingot',fe_bar:'Iron ingot',au_bar:'Gold ingot',chest:'Chest',fiber:'Fiber',rope:'Rope',hut:'Hut',hoe:'Stone hoe',pick:'Stone pickaxe',axe:'Stone axe',stick:'Stick',table:'Workbench',campfire:'Campfire',log:'Log',plank:'Plank',onion:'Wild onion',potato:'Wild potato',stone:'Stone'};
 const EN_JOBS={'Balıkçı':'Fisher',Oduncu:'Woodcutter',Madenci:'Miner','Toplayıcı':'Gatherer','Çiftçi':'Farmer','Ormancı':'Forester','Avcı':'Hunter','İşçi':'Worker'};
 const EN_WORDS={balta:'axe',kazma:'pickaxe',cirit:'javelin',kova:'bucket','kütük':'log',yemek:'food',bal:'honey',et:'meat',lif:'fiber','böğürtlen':'blackberry','taş':'stone',sn:'s'};
 const EN={
@@ -308,8 +308,8 @@ const EN={
 'Ocağa yalnızca kütük ve cevher konur':'Only logs and ore go in the furnace','Bu cevher pişiyor':'This ore is smelting',
 'Cevher koy (2 cevher + 1 kütük = 1 külçe)':'Add ore (2 ore + 1 log = 1 ingot)','En az 2 cevher gerekli':'At least 2 ore needed',
 'Yakıt için kütük koy':'Add logs as fuel','Çıkış slotu dolu':'The output slot is full','Hasattan sonra yeniden ekecek':'Will replant after harvest',
-'Hasattan sonra tarla boş kalacak':'The field will stay empty after harvest','Bir iş seç. Sonra aşağıdan iki kasa bağla.':'Pick a job. Then link two chests below.',
-'Yemek kasası':'Food chest','Yemek deposu':'Food store','Odun deposu':'Wood store','El aleti deposu':'Tool store','El aleti':'Tools','Meslek kulübelerine alet taşıyor':'Carrying tools to the job lodges','El aleti deposuna gidiyor':'Going to the tool store','El aleti deposuna ulaşamıyor':"Can't reach the tool store",'Aletleri depoya geri koyuyor':'Putting tools back in the store','Meslek kasası':'Job chest','Odun kasası':'Wood chest','Ürün kasası':'Product chest','Bağlı':'Linked','değiştir':'change',
+'Hasattan sonra tarla boş kalacak':'The field will stay empty after harvest','Bir iş seç. Sonra aşağıdan ürün kasasını bağla.':'Pick a job. Then link a product chest below.',
+'Yemek kasası':'Food chest','Ürün kasası bağlanmayı bekliyor':'Waiting for a product chest','Kulübeye ulaşamıyor':"Can't reach the hut",'Kulübenin yakınında gölet yok':'No pond near the hut','Maden kulübesi gelince açılacak':'Opens once the mine hut is added','Kulübeye yalnız el aleti konur':'Only tools go in this hut','Yakında':'Soon','Yemek deposu':'Food store','Odun deposu':'Wood store','El aleti deposu':'Tool store','El aleti':'Tools','Meslek kulübelerine alet taşıyor':'Carrying tools to the job lodges','El aleti deposuna gidiyor':'Going to the tool store','El aleti deposuna ulaşamıyor':"Can't reach the tool store",'Aletleri depoya geri koyuyor':'Putting tools back in the store','Meslek kasası':'Job chest','Odun kasası':'Wood chest','Ürün kasası':'Product chest','Bağlı':'Linked','değiştir':'change',
 'Seçmek için dokun':'Tap to choose','Orada kasa ya da depo yok':'There is no chest or depot there','İki kasa farklı olmalı':'The two chests must be different',
 'Kayıt yüklendi':'Save loaded','Oltayı göletin içine at':'Cast the line into a pond','Kıyıya ulaşılamıyor':"Can't reach the shore",'Balık kaçtı':'The fish got away','Olta toplandı':'Line reeled in','Kaçtı!':'Missed!','Balığı kaçırdı':'Lost the fish','Balık tutuyor':'Fishing','Balıkları kasaya taşıyor':'Carrying fish to the chest','Olta almaya gidiyor':'Going to get a fishing rod','Balık tutacak gölet yok':'No pond to fish in','Balık tutacak boş gölet yok':'No free pond to fish in','Göle gidiyor':'Going to the pond','Oltayı atıyor':'Casting the line','Oğul geldi!':'A swarm arrived!','Oğul kovana girdi':'The swarm moved into the hive','Oğul yerleşiyor':'Swarm in progress','Oğul bekliyor':'Waiting for swarming','Arılar içeride':'The bees are inside','Bal dolu':'Honey full','Bal yarım dolu':'Honey half full','Bal doluyor':'Honey filling','Arı kovanı kuruldu':'Beehive placed','Ormancı kulübesine gidiyor':"Going to the forester's lodge",'Ormancı kulübesi yok':"No forester's lodge",'Önce boş bir ormancı kulübesi kur':"First build a free forester's lodge",'Yeni ada haritası: yeni oyun başladı (eski kayıt yedeklendi)':'New island map: a new game started (the old save was backed up)','Harita artık her oyunda rastgele: yeni oyun başladı (eski kayıt yedeklendi)':'The map is now random in every game: a new game started (the old save was backed up)','Harita büyüdü: yeni oyun başladı (eski kayıt yedeklendi)':'The map got bigger: a new game started (the old save was backed up)',
 'Kayıt yüklenirken hata oldu; yedeği saklandı':'Loading the save failed; a backup was kept','Hile modu açık: inşa ve üretim bedava':'Cheat mode on: building and crafting are free',
@@ -345,6 +345,8 @@ const PAT=[
 [/^([^:]+) kasası için bir kasaya ya da depoya dokun \(sürükleyerek gez\)$/,m=>`Tap a chest or depot for the ${BOX_EN[m[1]]||m[1]} chest (drag to look around)`],
 [/^([^:]+) kasası bağlandı$/,m=>{const b=BOX_EN[m[1]]||m[1];return b[0].toUpperCase()+b.slice(1)+' chest linked';}],
 [/^Meslek kasasında (.+) kalmadı$/,m=>`No ${nm(m[1])} left in the job chest`],
+[/^Kulübede (.+) yok$/,m=>`No ${nm(m[1])} in the hut`],[/^Boş (.+ kulübesi) yok$/,m=>`No free ${nm(m[1]).toLowerCase()}`],[/^Önce bir (.+ kulübesi) kur$/,m=>`Build a ${nm(m[1]).toLowerCase()} first`],
+[/^(.+ kulübesi)ne gidiyor$/,m=>`Going to the ${nm(m[1]).toLowerCase()}`],[/^(.+ kulübesi) yok$/,m=>`No ${nm(m[1]).toLowerCase()}`],
 [/^Açlıktan ölüyor \((\d+) gündür aç, %90 yavaş; (\d+) gün kaldı\)$/,m=>`Starving (hungry for ${m[1]} days, 90% slower; ${m[2]} ${m[2]==1?'day':'days'} left)`],
 [/^Dün gece (.+): %(\d+) yavaş$/,m=>`Last night: ${m[1].split(', ').map(T).join(', ')}, ${m[2]}% slower`],
 [/^(\d+) gündür aç$/,m=>`hungry for ${m[1]} ${m[1]==1?'day':'days'}`],
@@ -714,7 +716,7 @@ function newField(sd){
   for(const c of chunks){let m=0;for(let y=c.cy*CH;y<c.cy*CH+CH;y++)for(let x=c.cx*CH;x<c.cx*CH+CH;x++)m=Math.max(m,mtn[y*S+x]);c.mh=Math.max(46,m+4);} /* uzun dağ parçaları ekran dışından da görünür */
   rockO=rock.slice();
   for(let k=0;k<DEER_N;k++)deerSpawnMtn(k*5+rnd()*3);
-  fishInit(PONDS);PONDL=PONDS;pondDay={}; /* yeni oyunda sürü dağdan arka arkaya iner */
+  fishInit(PONDS);PONDL=PONDS;PTL=null;pondDay={}; /* yeni oyunda sürü dağdan arka arkaya iner */
 }
 function updTile(tx,ty){
   const T=tiles[ty][tx];let r=0;for(let y=ty*8;y<ty*8+8;y++)for(let x=tx*8;x<tx*8+8;x++)r+=rock[y*S+x];T.rock=r;
@@ -1122,8 +1124,11 @@ MODELS.campfire=fireVox({x:-3,y:-3,fuel:1}).map(([x,y,z,c])=>[x,y,z-1,c]).concat
 MODELS.fiber=[];for(const[i,j,hgt]of[[0,0,3],[1,0,4],[-1,0,2],[0,1,4],[1,1,3],[0,-1,3]])for(let k=0;k<hgt;k++)MODELS.fiber.push([i,j,k,k===1&&i>=0&&j>=0?[150,112,60]:mix([150,170,80],[196,204,110],hh(i,j,k))]);
 MODELS.rope=[];for(let a2=0;a2<12;a2++){const an=a2/12*Math.PI*2,i=Math.round(Math.cos(an)*2),j=Math.round(Math.sin(an)*2);for(let k=0;k<2;k++)MODELS.rope.push([i,j,k,(a2+k)&1?[200,164,100]:[172,136,80]]);}
 // kulübe: 2x2 kare (16x16 blok). Taş temel, kereste duvarlar (+y yüzünde kapı, +x yüzünde pencere), lif saman çatı
-function hutVox(h,cut=99){const LG=h.kind==='lodge';
-  const V=[],x0=h.x,y0=h.y,ST=[[118,118,126],[150,150,158]],PL=LG?[[110,72,42],[138,94,56]]:[[170,124,74],[196,150,94]],POST=LG?[[84,56,34]][0]:[112,78,46],TH=LG?[[70,98,52],[110,132,70]]:[[132,152,70],[198,204,112]],TIE=[146,108,58];
+/* meslek kulübeleri: her mesleğin kendi duvar/çatı renkleri ve kapı yanında mesleğin şapka renginde bir tabelası var */
+const HUTSTY={lodge:{PL:[[110,72,42],[138,94,56]],POST:[84,56,34],TH:[[70,98,52],[110,132,70]]},ghut:{SG:[[226,198,118],[150,96,60]],PL:[[150,112,66],[178,138,84]],POST:[104,72,42],TH:[[150,160,70],[206,196,104]]},
+  fhut:{SG:[[226,222,206],[52,112,132]],PL:[[118,120,116],[148,148,140]],POST:[86,84,78],TH:[[156,140,96],[196,180,128]]},farmhut:{SG:[[222,190,104],[184,58,46]],PL:[[176,96,70],[198,122,88]],POST:[120,64,44],TH:[[206,170,80],[236,206,118]]},hhut:{SG:[[70,94,58],[204,64,48]],PL:[[92,70,50],[118,90,62]],POST:[64,48,34],TH:[[88,86,52],[122,112,66]]}};
+function hutVox(h,cut=99){const LG=h.kind==='lodge',HS=HUTSTY[h.kind];
+  const V=[],x0=h.x,y0=h.y,ST=[[118,118,126],[150,150,158]],PL=HS?HS.PL:[[170,124,74],[196,150,94]],POST=HS?HS.POST:[112,78,46],TH=HS?HS.TH:[[132,152,70],[198,204,112]],TIE=[146,108,58];
   const add=(x,y,z,c)=>{if(z<=cut)V.push([x0+x,y0+y,z,c]);};
   for(let x=1;x<=14;x++)for(let y=1;y<=14;y++)add(x,y,1,mix(ST[0],ST[1],hh(x,y,1)));
   for(let z=2;z<=8;z++)for(let x=2;x<=13;x++)for(let y=2;y<=13;y++){
@@ -1133,6 +1138,7 @@ function hutVox(h,cut=99){const LG=h.kind==='lodge';
     if(!corner&&x==13&&y>=6&&y<=8&&z>=4&&z<=6)continue;     // pencere
     add(x,y,z,corner?POST:(z==8||z==2)?POST.map(c=>c*1.1):mix(PL[0],PL[1],((x+y)%3?.5:.1)+hh(x,y,z)*.3));}
   for(let z=2;z<=7;z++)add(6,13,z,POST);for(let x=2;x<=6;x++)add(x,13,7,POST);
+  if(HS&&!LG){const U={hatC:HS.SG[0],hatC2:HS.SG[1]};for(let z=1;z<=5;z++)add(9,15,z,POST);for(let x=8;x<=11;x++)for(let z=5;z<=7;z++)add(x,15,z,(x===8||x===11||z===5||z===7)?POST:(x+z)%2?U.hatC:U.hatC2);}
   // çatı: lif ve çalı demetleri; renkler sarımsı yeşil tonlarda karışık, yüzeyde kabarık tutamlar, saçaktan sarkan saplar, mahyada bağlar
   const thc=(x,y,z)=>{const n=hh(x,y,z);return n<.12?[104,124,56]:mix(TH[0],TH[1],n);};
   for(let x=0;x<=15;x++){if(hh(x,0,7)<.55)add(x,0,8,thc(x,0,8));if(hh(x,15,7)<.55)add(x,15,8,thc(x,15,8));if(hh(x,0,6)<.18)add(x,0,7,thc(x,0,7));if(hh(x,15,6)<.18)add(x,15,7,thc(x,15,7));}
@@ -1174,7 +1180,7 @@ const ICONVOX={
   hoe:stoneTool([[1,0,6,SC],[2,0,6,SE],[1,0,7,SC],[2,0,7,SC]]),
   pick:stoneTool([[-1,0,7,SC],[0,0,7,SC],[1,0,7,SC],[-2,0,6,SE],[2,0,6,SE]]),
   axe:stoneTool([[1,0,5,SC],[1,0,6,SC],[1,0,7,SC],[2,0,4,SC],[2,0,5,SC],[2,0,6,SC],[2,0,7,SC],[2,0,8,SC],[3,0,3,SE],[3,0,4,SE],[3,0,5,SE],[3,0,6,SE],[3,0,7,SE],[3,0,8,SE]]),
-  fiber:MODELS.fiber,rope:MODELS.rope,hut:hutVox({x:-8,y:-8}).filter((v,i)=>i%2==0),house:houseVox({x:-8,y:-12}).filter((v,i)=>i%2==0),lodge:hutVox({x:-12,y:-8,kind:'lodge'}).concat(pileVox({x:-12,y:-8,pile:18})).filter((v,i)=>i%2==0),
+  fiber:MODELS.fiber,rope:MODELS.rope,hut:hutVox({x:-8,y:-8}).filter((v,i)=>i%2==0),house:houseVox({x:-8,y:-12}).filter((v,i)=>i%2==0),lodge:hutVox({x:-12,y:-8,kind:'lodge'}).concat(pileVox({x:-12,y:-8,pile:18})).filter((v,i)=>i%2==0),ghut:hutVox({x:-8,y:-8,kind:'ghut'}).filter((v,i)=>i%2==0),fhut:hutVox({x:-8,y:-8,kind:'fhut'}).filter((v,i)=>i%2==0),farmhut:hutVox({x:-8,y:-8,kind:'farmhut'}).filter((v,i)=>i%2==0),hhut:hutVox({x:-8,y:-8,kind:'hhut'}).filter((v,i)=>i%2==0),
   log:MODELS.log,plank:MODELS.plank,table:MODELS.table,campfire:MODELS.campfire,chest:chestVox(-4,-4).map(([x,y,z,c])=>[x,y,z-1,c]),honeycomb:MODELS.honeycomb,
   hammer:[...[0,1,2,3,4,5].map(z=>[0,0,z,[140,96,54]]),[-1,0,6,[120,124,132]],[0,0,6,[150,154,162]],[1,0,6,[150,154,162]],[2,0,6,[120,124,132]],[-1,0,7,[150,154,162]],[0,0,7,[170,174,182]],[1,0,7,[150,154,162]]],
   onion:MODELS.onion,potato:MODELS.potato,stone:MODELS.stone};
@@ -1199,7 +1205,7 @@ const ICONVOX={
   ICONVOX.road=roadVox(-4,-4,1).map(([x,y,z,c])=>[x,y,z-1,c]);}
 const ORE2BAR={cu_ore:'cu_bar',fe_ore:'fe_bar',au_ore:'au_bar'},SMELT=60; // gündüz (360 sn) içinde 6 külçe
 const TOOLS=['hoe','pick','axe','spear','rod','campfire','chest','bhive','bucket','wbucket'],KIND={rod:'rod',bhive:'place',bucket:'bucket',wbucket:'bucket',potato:'seed',onion:'seed',hoe:'hoe',pick:'pick',axe:'axe',spear:'spear',campfire:'place',chest:'place'},MAXD={rod:40,hoe:240,pick:150,axe:150,spear:30,wbucket:2};
-const NAMES={fish:'Kefal',rod:'Olta',honeycomb:'Petek',bhive:'Arı kovanı',house:'Ev',honey:'Bal',depot:'Depo',mushroom:'Mantar',berry:'Böğürtlen',lodge:'Ormancı kulübesi',forest:'Ormancı',spear:'Taş cirit',meat:'Çiğ et',deer:'Yaban koyunu',road:'Yol',well:'Kuyu',bucket:'Tahta kova',wbucket:'Dolu kova',farm:'Çiftçi',furnace:'Ocak',cu_ore:'Bakır cevheri',fe_ore:'Demir cevheri',au_ore:'Altın cevheri',diamond:'Elmas',cu_bar:'Bakır külçe',fe_bar:'Demir külçe',au_bar:'Altın külçe',chest:'Kasa',fiber:'Lif',rope:'İp',hut:'Kulübe',hoe:'Taş çapa',pick:'Taş kazma',axe:'Taş balta',stick:'Sopa',table:'Çalışma tezgahı',campfire:'Kamp ateşi',log:'Kütük',plank:'Kereste',onion:'Yabani soğan',potato:'Yabani patates',stone:'Taş'};
+const NAMES={fish:'Kefal',rod:'Olta',honeycomb:'Petek',bhive:'Arı kovanı',house:'Ev',honey:'Bal',depot:'Depo',mushroom:'Mantar',berry:'Böğürtlen',lodge:'Ormancı kulübesi',ghut:'Toplayıcı kulübesi',fhut:'Balıkçı kulübesi',farmhut:'Çiftçi kulübesi',hhut:'Avcı kulübesi',forest:'Ormancı',spear:'Taş cirit',meat:'Çiğ et',deer:'Yaban koyunu',road:'Yol',well:'Kuyu',bucket:'Tahta kova',wbucket:'Dolu kova',farm:'Çiftçi',furnace:'Ocak',cu_ore:'Bakır cevheri',fe_ore:'Demir cevheri',au_ore:'Altın cevheri',diamond:'Elmas',cu_bar:'Bakır külçe',fe_bar:'Demir külçe',au_bar:'Altın külçe',chest:'Kasa',fiber:'Lif',rope:'İp',hut:'Kulübe',hoe:'Taş çapa',pick:'Taş kazma',axe:'Taş balta',stick:'Sopa',table:'Çalışma tezgahı',campfire:'Kamp ateşi',log:'Kütük',plank:'Kereste',onion:'Yabani soğan',potato:'Yabani patates',stone:'Taş'};
 // Envanter 15 slot. Her slot {id,n,dur}: el eşyaları (aletler ve kurulabilenler) 4'e, diğer malzemeler 80'e kadar yığılır.
 // Aletlerin dayanıklılığı yığındaki her alet için ayrı tutulur (dur dizisi); kullanılan, yığının en üstündekidir.
 // inv, slotlardan hesaplanan toplamlardır (üretim/inşa kontrolleri için).
@@ -1390,7 +1396,7 @@ function mine(tx,ty,lx,ly,act){
 // Her kulübeye bir NPC taşınır. Gece evinde, gündüz kapının önünde bekler; iş verilip iki kasası bağlanınca çalışır.
 // Meslek kasasından en fazla 2 alet alır; işinin ürününden üstünde 40 olunca ürün kasasına boşaltır. Oyuncunun 1/3'ü hızda vurur, aynı hızda yürür.
 // cap: bir seferde taşıyabileceği ürün (count'taki eşyalar sayılır); dolunca ürün kasasına boşaltır. load: yüklüyken hız çarpanı
-const JOBS={wood:{name:'Oduncu',tool:'axe',prod:'log',cap:6,count:['log'],load:.6},mine:{name:'Madenci',tool:'pick',prod:'stone',cap:6,count:['stone'],load:.6},gather:{name:'Toplayıcı',tool:'hoe',prod:'fiber',cap:8,count:['potato','onion','mushroom','berry','honey'],load:.8},farm:{name:'Çiftçi',tool:'bucket',tools:['bucket','wbucket'],maxTools:1,prod:'potato',cap:16,count:['potato','onion'],farmer:true,icon:'wbucket'},forest:{name:'Ormancı',tool:'axe',prod:'log',cap:6,count:['log'],load:.6,forester:true},hunt:{name:'Avcı',tool:'spear',maxTools:1,prod:'meat',cap:4,count:['meat'],load:.6,hunter:true},fish:{name:'Balıkçı',tool:'rod',maxTools:1,prod:'fish',cap:4,count:['fish'],load:.8,fisher:true},work:{name:'İşçi',tool:null,prod:null,worker:true,icon:'potato'}};
+const JOBS={wood:{removed:true,name:'Oduncu',tool:'axe',prod:'log',cap:6,count:['log'],load:.6},mine:{soon:true,name:'Madenci',tool:'pick',prod:'stone',cap:6,count:['stone'],load:.6},gather:{name:'Toplayıcı',tool:'hoe',prod:'fiber',cap:8,count:['potato','onion','mushroom','berry','honey'],load:.8},farm:{name:'Çiftçi',tool:'bucket',tools:['bucket','wbucket'],maxTools:1,prod:'potato',cap:16,count:['potato','onion'],farmer:true,icon:'wbucket'},forest:{name:'Ormancı',tool:'axe',prod:'log',cap:6,count:['log'],load:.6,forester:true},hunt:{name:'Avcı',tool:'spear',maxTools:1,prod:'meat',cap:4,count:['meat'],load:.6,hunter:true},fish:{name:'Balıkçı',tool:'rod',maxTools:1,prod:'fish',cap:4,count:['fish'],load:.8,fisher:true},work:{name:'İşçi',tool:null,prod:null,worker:true,icon:'potato'}};
 const NPC_NAMES=['Ayşe','Mehmet','Zeynep','Ali','Elif','Hasan','Fatma','Murat','Emine','Kemal','Selin','Yusuf'];
 // meslek üniformaları: aynı meslekteki herkes aynı giyinir; meslek bırakılınca kendi kıyafetine döner
 const UNI={fish:{shirt:[52,112,132],pants:[70,72,86],hat:'cap',hatC:[226,222,206],hatC2:[52,112,132]},wood:{shirt:[176,48,42],pants:[78,60,44],hat:'beanie',hatC:[58,92,60],hatC2:[226,220,200]},
@@ -1408,7 +1414,11 @@ const NPC_LOOKS=[ // style: 0 kısa, 1 uzun, 2 kel, 3 topuz, 4 at kuyruğu
 const NPC_PALS=[{shirt:[60,118,170],pants:[78,62,48],hat:[160,118,72],band:[52,78,120]},{shirt:[104,148,66],pants:[62,70,96],hat:[214,176,90],band:[86,120,50]},
   {shirt:[196,140,52],pants:[70,58,52],hat:[120,86,56],band:[170,90,40]},{shirt:[150,82,150],pants:[54,60,80],hat:[220,190,120],band:[120,60,120]}];
 const CARRY_MAX=40,NPC_CD=.92; // vuruş 0.46 sn + 0.92 sn bekleme = oyuncunun 1/3'ü
-const isHome=k=>k==='hut'||k==='house'||k==='lodge',hcen=h=>[h.x+h.w*4,h.y+h.h*4]; /* evin merkezi (döndürülmüş boyutla) */
+/* meslek kulübeleri: yalnız el aleti saklar; her meslekten en fazla kulübe sayısı kadar kişi çalışır (işçi sınırsız) */
+const JOBHUT={forest:'lodge',gather:'ghut',fish:'fhut',farm:'farmhut',hunt:'hhut'};
+const JH_TOOLS={lodge:['axe'],ghut:['hoe'],fhut:['rod'],farmhut:['bucket','wbucket'],hhut:['spear']};
+const isJobHut=k=>!!JH_TOOLS[k];
+const isHome=k=>k==='hut'||k==='house'||isJobHut(k),hcen=h=>[h.x+h.w*4,h.y+h.h*4]; /* evin merkezi (döndürülmüş boyutla) */
 const homeRoom=h=>h.done&&(h.kind==='house'?(h.res||[]).length<2:h.kind==='hut'?!h.npc:false);
 function waitSpot(n){const h=n.hut,d=doorOf(h);if(!h||h.kind!=='house'||!h.res)return d;const k=h.res.indexOf(n);if(k<0)return d;
   const[x,y]=rp(h,19.5,k===0?5.5:18.5);return inb(x>>3,y>>3)&&walkTile(x>>3,y>>3)?{x,y}:d;} /* evdeki iki kişi ayrı pencerelerin önünde bekler */
@@ -1435,7 +1445,7 @@ function routeTo(o,goals,pen,endPt){const r=tileRoute(goals,pen,o.x,o.y);if(!r)r
 function goNextTo(o,tx,ty){const goals=[],pen={};for(const[gx,gy]of D8){const x=tx+gx,y=ty+gy;if(inb(x,y)&&walkTile(x,y)){const i=y*N+x;goals.push(i);pen[i]=gx&&gy?.8:0;}}return routeTo(o,goals,pen);}
 function goPoint(o,x,y){return routeTo(o,[Math.floor(y/8)*N+Math.floor(x/8)],null,{x,y});}
 const reachD=(o,tx,ty)=>Math.hypot(tx*8+4-o.x,ty*8+4-o.y);
-const boxOk=b=>b&&(chests.includes(b)||dgroups.includes(b));
+const boxOk=b=>b&&(chests.includes(b)||dgroups.includes(b)||(b.jh&&huts.includes(b.jh)));
 const carried=n=>{const J=n.job&&JOBS[n.job];return J&&J.count?J.count.reduce((t,k)=>t+(n.carry[k]||0),0):0;};
 const loadF=o=>{const J=o.job&&JOBS[o.job];return J&&J.load&&o.carry&&carried(o)>0?J.load:1;}; // yük taşırken yavaşlar
 function npcWear(n){const t=n.tools[n.tools.length-1];if(!t)return;t.dur--;
@@ -1453,7 +1463,8 @@ function findTarget(n){let best=null,bd=320;const CL=claimsOf(n);
   let kind='plant';const con2=(tx,ty,k)=>{const kk=ty*N+tx;if((n.bad.get(kk)||0)>now||CL.has(kk))return;const d=reachD(n,tx,ty);if(d<bd){bd=d;best=[tx,ty];kind=k;}};
   if(n.job==='gather'){ /* yabani patates/soğan çalıları yeniden çıkmaz: toplayıcılar önce bunları temizler (en yüksek öncelik). Kalan zamanda her gün bir uğraş seçer (böğürtlen, mantar, çiçek); bir önceki günün uğraşını tekrarlamaz, çalılara biraz öncelik verir.
       Seçtiği uğraşa yakın olanları yeğler ama gerekirse diğerlerine de gider; yakın zamanda topladığı karelere dönmez, en yakın birkaç yerden birini rastgele seçer */
-    const C=[],seen=new Set(),add=(tx,ty,k,cat)=>{const kk=ty*N+tx;if(seen.has(kk)||(n.bad.get(kk)||0)>now||CL.has(kk))return;seen.add(kk);const d=reachD(n,tx,ty);if(d<320)C.push({tx,ty,k,cat,d,kk});};
+    const GB=BUILDS.find(b=>b.id==='ghut'),GZ=n.lodge&&n.lodge.kind==='ghut'?zoneOf(n.lodge):null; /* toplayıcı yalnız kulübesinin etki alanında çalışır */
+    const C=[],seen=new Set(),add=(tx,ty,k,cat)=>{const kk=ty*N+tx;if(seen.has(kk)||(n.bad.get(kk)||0)>now||CL.has(kk))return;if(GZ&&Math.hypot(tx*8+4-GZ[0],ty*8+4-GZ[1])>GB.zone)return;seen.add(kk);const d=reachD(n,tx,ty);if(d<320)C.push({tx,ty,k,cat,d,kk});};
     for(const o of berries)if(o.n>=1)add(o.tx,o.ty,'berry','berry');
     for(let ty=0;ty<N;ty++)for(let tx=0;tx<N;tx++)if(tiles[ty][tx].flowery&&searchOk(tx,ty))add(tx,ty,'dig','flower');
     for(const t of trees)if(t.state==='up')for(const[dx,dy]of D8){const x=(t.x>>3)+dx,y=(t.y>>3)+dy;if(searchOk(x,y))add(x,y,'dig','mush');}
@@ -1485,7 +1496,7 @@ function npcImpact(n){if(!n.target)return;const[tx,ty]=n.target,T=tiles[ty][tx],
     else if(n.job==='mine'){if(v)clink();burst(x,y,[160,160,166],3,2,6);}
     else{if(v)rustle();burst(x,y,[80,150,60],3,1.5,6);}
     return;}
-  if((n.job==='wood'||n.job==='forest')&&T.tree&&T.tree.state==='up'&&!T.tree.hive)chopTree(T.tree,F,n);
+  if((n.job==='wood'||n.job==='forest')&&T.tree&&T.tree.state==='up'&&!T.tree.hive){const tr=T.tree;chopTree(tr,F,n);if(n.job==='forest'&&tr.state!=='up')n.owe=Math.min(3,(n.owe||0)+1);} /* ormancı kestiği her ağacın yerine fidan borçlanır */
   else if(n.job==='mine'&&T.rock)mine(tx,ty,tx*8+4,ty*8+4,n);
   else if(n.job==='gather'){if(n.tkind==='dig')digSearch(tx,ty,n);else hitPlants(tx,ty,n);}
   if(npcO===n)renderNpc();}
@@ -1495,7 +1506,7 @@ function takeTools(n){const B=n.toolBox,J=JOBS[n.job],ok=id=>(J.tools||[J.tool])
   const MX=J.maxTools||2;while(n.tools.length>MX){const t=n.tools.pop();putInto(B.slots,t.id,1,MAXD[t.id]?[t.dur]:undefined);}
   for(let i=0;i<B.slots.length&&n.tools.length<MX;i++){const q=B.slots[i];if(!q||!ok(q.id))continue;
     while(q.n>0&&n.tools.length<MX){n.tools.push({id:q.id,dur:MAXD[q.id]?q.dur.pop():0});q.n--;}if(!q.n)B.slots[i]=null;}
-  if(chestO===B)renderChest();return n.tools.length>0;}
+  if(chestO===B||chestO===B.jh)renderChest();return n.tools.length>0;}
 // ürün kasası: üstündekilerin hepsini boşalt; sığmayan kalırsa kasa dolu
 function unload(n){const B=n.prodBox;let full=false;
   for(const k of Object.keys(n.carry)){const left=putInto(B.slots,k,n.carry[k]);if(left){n.carry[k]=left;full=true;}else delete n.carry[k];}
@@ -1508,9 +1519,9 @@ function stillBlocked(n){const a=n.alert;
   if(JOBS[n.job]&&JOBS[n.job].worker)return false;
   if(a.startsWith('Meslek'))return!boxOk(n.toolBox)||!n.toolBox.slots.some(q=>q&&(JOBS[n.job].tools||[JOBS[n.job].tool]).includes(q.id));
   if(a.startsWith('Yakında kuyu'))return!nearWell(n);
-  if(a.startsWith('Ormancı kulübesi yok'))return!findLodge(n);
+  if(a.endsWith(' kulübesi yok'))return!findJobHut(n);
   if(a.startsWith('Odun deposu dolu'))return(n.lodge&&n.lodge.pile||0)>=PILE_MAX;
-  if(a.startsWith('Kulübede '))return!(n.lodge&&n.lodge.tools||[]).some(q=>q&&q.id===(a.includes('kazma')?'pick':'axe'));
+  if(a.startsWith('Kulübede ')){const J=JOBS[n.job]||{},ids=n.job==='forest'?[a.includes('kazma')?'pick':'axe']:(J.tools||[J.tool]);return!(n.lodge&&n.lodge.tools||[]).some(q=>q&&ids.includes(q.id));}
   if(a.startsWith('Av yok'))return!deer.some(d=>!d.dead);
   if(JOBS[n.job]&&(JOBS[n.job].farmer||JOBS[n.job].hunter||JOBS[n.job].forester||JOBS[n.job].fisher))return false;
   if(a.startsWith('Ürün'))return!boxOk(n.prodBox)||Object.keys(n.carry).some(k=>!canFit(n.prodBox.slots,k));
@@ -1533,9 +1544,15 @@ function npcUpdate(n,dt){
   const ws=waitSpot(n),atWs=Math.hypot(n.x-ws.x,n.y-ws.y)<1.5;
   const wait=why=>{n.task=why;if(!atWs){n.sitting=false;goPoint(n,ws.x,ws.y);}else turnActor(n,Math.PI*.75,dt);};
   if(!n.job){n.alert=null;n.sitting=false;return wait('İş bekliyor');}
+  const JK=JOBHUT[n.job];
+  if(JK){if(!n.lodge||!huts.includes(n.lodge)||!n.lodge.done||n.lodge.kind!==JK){n.lodge=findJobHut(n);n.atLodge=false;}
+    if(!n.lodge){n.alert=null;n.sitting=false;return wait(NAMES[JK]+' yok');}
+    if(JK!=='lodge'){n.toolBox=hutBox(n.lodge);if(!n.prodBox){n.alert=null;n.sitting=false;return wait('Ürün kasası bağlanmayı bekliyor');}}}
   if((!n.toolBox||!n.prodBox)&&!(JOBS[n.job]&&JOBS[n.job].forester)){n.alert=null;n.sitting=false;return wait('Kasaları bağlanmayı bekliyor');}
   if(n.alert){wait(n.alert);n.sitting=atWs;n.check-=dt;if(n.check<=0){n.check=2;if(!stillBlocked(n)){n.alert=null;n.sitting=false;if(npcO===n)renderNpc();}}return;}
   n.sitting=false;
+  if(JK&&!n.atLodge&&!n.act){const d0=doorOf(n.lodge);n.task=NAMES[JK]+'ne gidiyor'; /* sabah önce meslek kulübesine uğrar */
+    if(Math.hypot(n.x-d0.x,n.y-d0.y)<2)n.atLodge=true;else if((n.rt=(n.rt||0)-dt)<=0){n.rt=1;if(!goPoint(n,d0.x,d0.y))n.atLodge=true;}return;}
   if(n.park&&resumeAct(n,dt))return;
   const job=JOBS[n.job],ok=(x)=>x;
   if(job.worker)return workerStep(n,dt);
@@ -1549,8 +1566,8 @@ function npcUpdate(n,dt){
     if(turnActor(n,Math.atan2(B.y+3-n.y,B.x+3-n.x),dt)){if(!unload(n))stopWork(n,'Ürün kasası dolu');else n.unloadNow=false;}return;}
   if(!n.tools.length||n.tools[0].id!==job.tool){ // alet al
     n.task=NAMES[job.tool]+' almaya gidiyor';const B=bspot(n,n.toolBox,job.tools||[job.tool],0),d=reachD(n,B.tx,B.ty);
-    if(d>12||d<4){if(!goNextTo(n,B.tx,B.ty))stopWork(n,'Meslek kasasına ulaşamıyor');return;}
-    if(turnActor(n,Math.atan2(B.y+3-n.y,B.x+3-n.x),dt)&&!takeTools(n))stopWork(n,`Meslek kasasında ${NAMES[job.tool].toLowerCase()} kalmadı`);return;}
+    if(d>12||d<4){if(!goNextTo(n,B.tx,B.ty))stopWork(n,'Kulübeye ulaşamıyor');return;}
+    if(turnActor(n,Math.atan2(B.y+3-n.y,B.x+3-n.x),dt)&&!takeTools(n))stopWork(n,`Kulübede ${NAMES[job.tool].toLowerCase()} yok`);return;}
   if(!targetOk(n)){n.target=findTarget(n);if(!n.target){stopWork(n,'Yakında toplanacak bir şey kalmadı');return;}}
   n.task=n.tkind==='berry'?'Böğürtlen topluyor':n.tkind==='dig'?'Toprağı inceliyor':'Çalışıyor';n.pickB=false;
   const[tx,ty]=n.target,d=reachD(n,tx,ty);
@@ -1571,9 +1588,9 @@ const boxCount=(B,ks)=>B.slots.reduce((t,q)=>t+(q&&ks.includes(q.id)?q.n:0),0);
 function boxTake1(B,k){for(let i=B.slots.length-1;i>=0;i--){const q=B.slots[i];if(q&&q.id===k){q.n--;if(!q.n)B.slots[i]=null;return true;}}return false;}
 /* işçi meslek kulübelerine el aleti de taşır: her kulübede (ve oradaki çalışanın elinde) gereken her aletten en az LODGE_MIN tane olur.
    Aletler işçinin "El aleti deposu"ndan alınır; deposu bağlı değilse bu işi yapmaz. Taşınan aletler yıpranmışlıklarını korur. */
-const LODGE_MIN=2,LODGE_TOOLS={lodge:['axe','pick']};
+const LODGE_MIN=2,LODGE_TOOLS={lodge:['axe'],ghut:['hoe'],fhut:['rod'],farmhut:['bucket'],hhut:['spear']};
 function lodgeToolNeed(h){const ids=LODGE_TOOLS[h.kind];if(!ids||!h.done||!h.tools)return null;const r={};let any=false;
-  for(const id of ids){let c=h.tools.reduce((t,q)=>t+(q&&q.id===id?q.n:0),0);for(const m of npcs)if(m.lodge===h&&m.job==='forest')c+=m.tools.filter(t=>t.id===id).length;
+  for(const id of ids){const same=id==='bucket'?['bucket','wbucket']:[id];let c=h.tools.reduce((t,q)=>t+(q&&same.includes(q.id)?q.n:0),0);for(const m of npcs)if(m.lodge===h&&JOBHUT[m.job]===h.kind)c+=m.tools.filter(t=>same.includes(t.id)).length+(id==='spear'&&m.thrown?1:0);
     const room=h.tools.reduce((t,q,i)=>t+(h.tools.ok&&!h.tools.ok(i,id)?0:!q?CAP(id):q.id===id?CAP(id)-q.n:0),0);r[id]=Math.min(room,Math.max(0,LODGE_MIN-c));if(r[id])any=true;}return any?r:null;}
 function workerGear(n,dt,hx,hy){const G=n.gearBox;if(!n.gear)n.gear=[];
   const ls=huts.filter(h=>LODGE_TOOLS[h.kind]&&h.done&&Math.hypot(hcen(h)[0]-hx,hcen(h)[1]-hy)<=WK_R*1.5&&!((n.skip.get(h)||0)>now));
@@ -1601,7 +1618,7 @@ function workerGear(n,dt,hx,hy){const G=n.gearBox;if(!n.gear)n.gear=[];
 function workerStep(n,dt){
   if(!n.skip)n.skip=new Map();if(!n.fv)n.fv={};
   const door=doorOf(n.hut),atDoor=Math.hypot(n.x-door.x,n.y-door.y)<1.5,[hx,hy]=hcen(n.hut);
-  const hs=huts.filter(h=>h.done&&h.slots&&h.kind!=='lodge'&&Math.hypot(hcen(h)[0]-hx,hcen(h)[1]-hy)<=WK_R&&!((n.skip.get(h)||0)>now));
+  const hs=huts.filter(h=>h.done&&h.slots&&!isJobHut(h.kind)&&Math.hypot(hcen(h)[0]-hx,hcen(h)[1]-hy)<=WK_R&&!((n.skip.get(h)||0)>now));
   const cf=carryN(n,FOODS),cl=n.carry.log||0;let needF=0,needL=0;
   const nd=new Map();for(const h of hs){const q=hutNeed(h);nd.set(h,q);needF+=q.food;needL+=q.log;}
   // taşıdığı bir şeye ihtiyacı olan en yakın kulübeye götür
@@ -1759,9 +1776,11 @@ function fishStep(n,dt,sp){
   if(n.fishing){n.task='Balık tutuyor';fishUpdate(n,dt*sp,true);return;}
   const B=n.prodBox,goB=(o)=>{const d=reachD(n,o.tx,o.ty);if(d>12||d<4){if(!goNextTo(n,o.tx,o.ty))stopWork(n,'Kasaya ulaşamıyor');return false;}return turnActor(n,Math.atan2(o.y+3-n.y,o.x+3-n.x),dt);};
   if(carried(n)>=4){n.fspot=null;n.task='Balıkları kasaya taşıyor';if(goB(bspot(n,B,Object.keys(n.carry),1))&&!unload(n))stopWork(n,'Ürün kasası dolu');return;}
-  if(!n.tools.length){n.task='Olta almaya gidiyor';if(goB(bspot(n,n.toolBox,['rod'],0))&&!takeTools(n))stopWork(n,'Meslek kasasında olta kalmadı');return;}
+  if(!n.tools.length){n.task='Olta almaya gidiyor';if(goB(bspot(n,n.toolBox,['rod'],0))&&!takeTools(n))stopWork(n,'Kulübede olta yok');return;}
   if(n.fspot&&npcs.some((m,j)=>m!==n&&m.fspot&&m.fpond===n.fpond&&j<npcs.indexOf(n)))n.fspot=null; /* bir gölette tek balıkçı */
-  if(!n.fspot){const[hx,hy]=hcen(n.hut),used=new Set(npcs.filter(m=>m!==n&&m.fspot).map(m=>m.fpond));const C=SHORE.filter(p=>{const pi=pondOf(p.x+Math.cos(p.a)*10,p.y+Math.sin(p.a)*10);return pi>=0&&!used.has(pi);})
+  const MP=n.lodge&&n.lodge.kind==='fhut'?n.lodge.pond:-1; /* balıkçı yalnız kulübesinin eşleştiği gölette tutar */
+  if(n.lodge&&n.lodge.kind==='fhut'&&MP<0)return stopWork(n,'Kulübenin yakınında gölet yok');
+  if(!n.fspot){const[hx,hy]=hcen(n.lodge||n.hut),used=new Set(npcs.filter(m=>m!==n&&m.fspot).map(m=>m.fpond));const C=SHORE.filter(p=>{const pi=pondOf(p.x+Math.cos(p.a)*10,p.y+Math.sin(p.a)*10);return pi>=0&&(MP<0||pi===MP)&&!used.has(pi);})
       .sort((a,b)=>Math.hypot(a.x-hx,a.y-hy)-Math.hypot(b.x-hx,b.y-hy)).slice(0,6);if(!C.length)return stopWork(n,'Balık tutacak boş gölet yok');n.fspot=C[rnd()*C.length|0];n.fpond=pondOf(n.fspot.x+Math.cos(n.fspot.a)*10,n.fspot.y+Math.sin(n.fspot.a)*10);}
   const p=n.fspot;if(Math.hypot(p.x-n.x,p.y-n.y)>2){n.task='Göle gidiyor';if((n.rt=(n.rt||0)-dt)<=0){n.rt=1;if(!goPoint(n,p.x,p.y))n.fspot=null;}return;}
   const bx=p.x+Math.cos(p.a)*(12+rnd()*8),by=p.y+Math.sin(p.a)*(12+rnd()*8);
@@ -1820,27 +1839,51 @@ function plantOk(tx,ty){if(!inb(tx,ty))return false;const T=tiles[ty][tx];
   for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){if(!inb(tx+dx,ty+dy))continue;const Q=tiles[ty+dy][tx+dx];if(Q.tree||Q.hut||Q.entry)return false;}
   return Math.hypot(tx-Math.floor(ch.x/8),ty-Math.floor(ch.y/8))>0;}
 /* ormancı: kendi evinde yaşar; sabah evinden çıkıp boş bir ormancı kulübesine gider, işe orada başlar */
-function findLodge(n){let b=null,bd=1e9;for(const q of huts){if(q.kind!=='lodge'||!q.done||npcs.some(m=>m!==n&&m.job==='forest'&&m.lodge===q))continue;const d=Math.hypot(q.x-n.x,q.y-n.y);if(d<bd){bd=d;b=q;}}return b;}
+function findJobHut(n,k=n.job){const kind=JOBHUT[k];if(!kind)return null;let b=null,bd=1e9;
+  for(const q of huts){if(q.kind!==kind||!q.done||npcs.some(m=>m!==n&&m.job===k&&m.lodge===q))continue;const d=Math.hypot(q.x-n.x,q.y-n.y);if(d<bd){bd=d;b=q;}}return b;}
+const findLodge=n=>findJobHut(n,'forest');
+const jobHutCount=k=>huts.filter(h=>h.kind===JOBHUT[k]&&h.done).length;
+/* NPC'nin alet aldığı yer: kulübenin kapısının hemen içindeki kare (kasa gibi davranır, içi kulübenin alet rafıdır) */
+function hutBox(h){if(!h.box){const B=BUILDS.find(b=>b.id===h.kind),[ax,ay]=accOf(B,h.rot||0)[0];let bt=[h.tx,h.ty];
+    for(const[dx,dy]of[[0,-1],[0,1],[1,0],[-1,0]]){const x=h.tx+ax+dx,y=h.ty+ay+dy;if(inb(x,y)&&tiles[y][x].hut===h){bt=[x,y];break;}}
+    h.box={jh:h,tx:bt[0],ty:bt[1],x:bt[0]*8,y:bt[1]*8,get slots(){return h.tools;}};}return h.box;}
+/* işten ayrılınca elindeki aletler kulübesine (yoksa kasasına, o da yoksa yere) bırakılır */
+function returnTools(n){const h=n.lodge&&huts.includes(n.lodge)?n.lodge:null,B=n.toolBox&&!n.toolBox.jh&&boxOk(n.toolBox)?n.toolBox:null;
+  for(const t of n.tools){const d=MAXD[t.id]?[t.dur]:undefined;let left=1;if(h&&h.tools&&h.tools.ok(0,t.id))left=putInto(h.tools,t.id,1,d);if(left&&B)left=putInto(B.slots,t.id,1,d);if(left)spawnItem(t.id,n.x,n.y,2,false,1,d||null);}
+  n.tools=[];if(n.thrown){n.thrown=null;}}
+/* balıkçı kulübesi: en yakın göletle eşleşir (kulübe merkezine FH_R içinde su olmalı); bir gölete tek balıkçı kulübesi */
+let PTL=null;const FH_R=44;
+function pondTiles(){if(!PTL){PTL=PONDL.map(()=>[]);for(let ty=0;ty<N;ty++)for(let tx=0;tx<N;tx++){const x=tx*8+4,y=ty*8+4;if(!pondWater(x,y))continue;const i=pondOf(x,y);if(i>=0)PTL[i].push([tx,ty]);}}return PTL;}
+function pondFor(cx,cy){let b=-1,bd=FH_R;pondTiles().forEach((L,i)=>{for(const[tx,ty]of L){const d=Math.hypot(tx*8+4-cx,ty*8+4-cy);if(d<bd){bd=d;b=i;}}});return b;}
+/* çiftçi kulübesi: kapının önünde (2*FARM_W+1) genişliğinde, FARM_D derinliğinde dikdörtgen bölge */
+const FARM_W=3,FARM_D=8;
+function farmRectAt(tx,ty,B,rot){const[bw,bh]=bodyR(B,rot),[ax,ay]=accOf(B,rot)[0],X=tx+ax,Y=ty+ay,ux=ax>=bw?1:ax<0?-1:0,uy=ay>=bh?1:ay<0?-1:0;
+  if(ux)return ux>0?[X,Y-FARM_W,X+FARM_D-1,Y+FARM_W]:[X-FARM_D+1,Y-FARM_W,X,Y+FARM_W];
+  return uy>0?[X-FARM_W,Y,X+FARM_W,Y+FARM_D-1]:[X-FARM_W,Y-FARM_D+1,X+FARM_W,Y];}
+const farmRect=h=>farmRectAt(h.tx,h.ty,BUILDS.find(b=>b.id===h.kind),h.rot||0);
+const inRect=(r,tx,ty)=>tx>=r[0]&&tx<=r[2]&&ty>=r[1]&&ty<=r[3];
 function forestStep(n,dt,sp){if(!n.lodge||!huts.includes(n.lodge)||!n.lodge.done)n.lodge=findLodge(n);if(!n.lodge)return stopWork(n,'Ormancı kulübesi yok');
   const h=n.lodge,B=BUILDS.find(b=>b.id==='lodge'),[zx,zy]=zoneOf(h),R=B.zone;
   if(!n.atLodge&&!n.act){const d0=doorOf(h);n.task='Ormancı kulübesine gidiyor';if(Math.hypot(n.x-d0.x,n.y-d0.y)<2){n.atLodge=true;}else if((n.rt=(n.rt||0)-dt)<=0){n.rt=1;if(!goPoint(n,d0.x,d0.y))n.atLodge=true;}return;}
   if(n.act){const A=n.act;A.t-=dt*sp;n.cover=false;
-    if(A.kind==='plant'){const f=1-A.t/T_PLANT; // 0-.5 çukur kazar (kazma), .5-.6 fidanı koyar, .6-1 toprağı elleriyle kapatır
-      if(f<.5){if(!n.swing&&n.cd<=0){n.swing={t:0,hit:false,lunge:0};n.cd=NPC_CD;}if(rnd()<dt*3&&near(n.x,n.y))burst(A.tx*8+4,A.ty*8+4,[110,78,50],3,1.5,5);}
-      else if(f>=.6){n.cover=true;if(rnd()<dt*2&&near(n.x,n.y))burst(A.tx*8+4,A.ty*8+4,[110,78,50],2,1,3);}}
-    if(A.t>0)return;n.act=null;A.done();if(npcO===n)renderNpc();return;}
+    if(A.kind==='plant'){const f=1-A.t/T_PLANT; /* çömelir: 0-.5 elleriyle çukur kazar, .5-.6 fidanı koyar, .6-1 toprağı elleriyle kapatır */
+      n.cover=true;if(f<.5){if(rnd()<dt*4&&near(n.x,n.y))burst(A.tx*8+4,A.ty*8+4,[110,78,50],3,1.6,5);}
+      else if(f>=.6){if(rnd()<dt*2&&near(n.x,n.y))burst(A.tx*8+4,A.ty*8+4,[110,78,50],2,1,3);}}
+    if(A.t>0)return;n.act=null;n.cover=false;A.done();if(npcO===n)renderNpc();return;}
   const zt=trees.filter(t=>t.state==='up'&&Math.hypot(t.x+1-zx,t.y+1-zy)<=R),mat=zt.filter(t=>(!t.planted||t.g>=1)&&!t.hive);
   const door=doorOf(h),atDoor=Math.hypot(n.x-door.x,n.y-door.y)<1.5,[px,py]=h.pileT||[h.tx+2,h.ty+1];
   const goTile=(tx,ty)=>{const d=reachD(n,tx,ty);if(d>12||d<4){if(!goNextTo(n,tx,ty))n.bad.set(ty*N+tx,now+60);return false;}return turnActor(n,Math.atan2(ty*8+4-n.y,tx*8+4-n.x),dt);};
-  const logs=n.carry.log||0,chopMode=mat.length>=FOREST_MIN&&(h.pile||0)<PILE_MAX;
+  /* bölgedeki ağaç+fidan sayısı FOREST_MAX'ın altındaysa: kestiği ağaçların yerine (ya da olgun ağaç azaldıysa) fidan diker; yoksa keser */
+  const plantMode=zt.length<FOREST_MAX&&((n.owe||0)>0||mat.length<FOREST_MIN);
+  const logs=n.carry.log||0,chopMode=!plantMode&&mat.length>=FOREST_MIN&&(h.pile||0)<PILE_MAX;
   if(logs>=6||(logs>0&&!chopMode)){n.task='Kütükleri depoya yığıyor';
     if(goTile(px,py)){const k=Math.min(logs,PILE_MAX-(h.pile||0));if(k<=0)return stopWork(n,'Odun deposu dolu');h.pile=(h.pile||0)+k;n.carry.log-=k;if(!n.carry.log)delete n.carry.log;upd(h);if(near(n.x,n.y))thud(.3);}return;}
-  if(!chopMode&&zt.length>=FOREST_MAX){n.task='Ağaçlar büyüyor';if(!atDoor)goPoint(n,door.x,door.y);else turnActor(n,Math.PI*.75,dt);return;}
-  const need=chopMode?'axe':'pick';
-  if(!n.tools.length||n.tools[0].id!==need){n.task=(need==='axe'?'Balta':'Kazma')+' almaya gidiyor';
+  if(!chopMode&&!plantMode){n.task=(h.pile||0)>=PILE_MAX&&mat.length>=FOREST_MIN?'Odun deposu dolu':'Ağaçlar büyüyor';if(!atDoor)goPoint(n,door.x,door.y);else turnActor(n,Math.PI*.75,dt);return;}
+  const need='axe'; /* ormancı yalnız baltayla çalışır; fidanı elleriyle diker */
+  if(chopMode&&(!n.tools.length||n.tools[0].id!==need)){n.task='Balta almaya gidiyor';
     if(!atDoor){goPoint(n,door.x,door.y);return;}
-    for(const t of n.tools)putInto(h.tools,t.id,1,[t.dur]);n.tools=[];
-    const i=h.tools.findIndex(q=>q&&q.id===need);if(i<0)return stopWork(n,`Kulübede ${need==='axe'?'balta':'kazma'} yok`);
+    for(const t of n.tools)if(putInto(h.tools,t.id,1,[t.dur]))spawnItem(t.id,door.x,door.y,2,false,1,MAXD[t.id]?[t.dur]:null);n.tools=[];
+    const i=h.tools.findIndex(q=>q&&q.id===need);if(i<0)return stopWork(n,'Kulübede balta yok');
     const q=h.tools[i];n.tools=[{id:need,dur:q.dur.pop()}];q.n--;if(!q.n)h.tools[i]=null;if(chestO===h)renderChest();return;}
   if(chopMode){let t=null,bd=1e9;const CL=claimsOf(n);if(n.target&&CL.has(n.target[1]*N+n.target[0]))n.target=null;
     for(const q of mat){const d=Math.hypot(q.x-n.x,q.y-n.y),k=(q.y>>3)*N+(q.x>>3);if(n.target&&k===n.target[1]*N+n.target[0]&&!((n.bad.get(k)||0)>now)){t=q;break;}if(d<bd&&!((n.bad.get(k)||0)>now)&&!CL.has(k)){bd=d;t=q;}}
@@ -1851,8 +1894,8 @@ function forestStep(n,dt,sp){if(!n.lodge||!huts.includes(n.lodge)||!n.lodge.done
       if(plantOk(tx,ty)&&!((n.bad.get(ty*N+tx)||0)>now)&&!CL.has(ty*N+tx)){n.spot=[tx,ty];break;}}}
   if(!n.spot){n.task='Dikecek yer yok';return;}
   const[tx,ty]=n.spot;n.task='Ağaç dikiyor';
-  if(goTile(tx,ty))n.act={kind:'plant',t:T_PLANT,tx,ty,done:()=>{n.spot=null;if(!plantOk(tx,ty))return;plantTree(tx,ty);npcWear(n);
-    if(near(n.x,n.y))pop();texts.push({x:tx*8+4,y:ty*8+4,t:'Fidan dikildi',life:1.4,col:'#bfe8a0'});}};}
+  if(goTile(tx,ty))n.act={kind:'plant',t:T_PLANT,tx,ty,done:()=>{n.spot=null;if(!plantOk(tx,ty))return;plantTree(tx,ty);
+    if(n.owe>0)n.owe--;if(near(n.x,n.y))pop();texts.push({x:tx*8+4,y:ty*8+4,t:'Fidan dikildi',life:1.4,col:'#bfe8a0'});}};}
 // ---------- yarım kalan işler ----------
 // Gece olunca NPC'nin yarım kalan işi (fidan dikme, hasat, sulama, deri yüzme) kaybolmaz; sabah aynı yere dönüp kalan süreden devam eder.
 function parkAct(n){const A=n.act;n.act=null;n.cover=false;if(!A)return;if(A.kind==='plant'||A.kind==='harvest'||A.kind==='water'||A.kind==='skin')n.park=A;}
@@ -1884,7 +1927,7 @@ function huntStep(n,dt,sp){n.knife=false;
     n.act={kind:'pick',t:.8,done:()=>{n.tools.push(T.tool);n.thrown=null;}};return;}
   {let c=null,cd=1e9;for(const q of deer){if(!q.dead||q.noReach||npcs.some(m=>m!==n&&m.kill===q))continue;const dd=Math.hypot(q.x-n.x,q.y-n.y);if(dd<cd){cd=dd;c=q;}}
     if(c){n.kill=c;n.kf=0;return;}} /* yerde yüzülmemiş leş varsa (kayıttan dönüşte unutulmuş olsa da) önce onu yüzer, yeni ava geçmez */
-  if(!n.tools.length){n.sneak=false;n.aim=false;n.task='Cirit almaya gidiyor';if(goB(bspot(n,n.toolBox,['spear'],0))&&!takeTools(n))stopWork(n,'Meslek kasasında cirit kalmadı');return;}
+  if(!n.tools.length){n.sneak=false;n.aim=false;n.task='Cirit almaya gidiyor';if(goB(bspot(n,n.toolBox,['spear'],0))&&!takeTools(n))stopWork(n,'Kulübede cirit yok');return;}
   let d=null,bd=1e9;for(const q of deer){if(q.dead||q.st==='descend')continue;const dd=Math.hypot(q.x-n.x,q.y-n.y);if(dd<bd){bd=dd;d=q;}}
   if(!d){n.sneak=false;n.aim=false;return stopWork(n,'Av yok: haritada yaban koyunu kalmadı');}
   if(bd>HUNT_NEAR){n.sneak=false;n.aim=false;n.task='Av arıyor';if((n.rt=(n.rt||0)-dt)<=0){n.rt=1.5;goPoint(n,d.x,d.y);}return;}
@@ -1899,7 +1942,7 @@ function hutTake(h,id,k){const n0=h.slots.reduce((t,q)=>t+(q&&q.id===id?q.n:0),0
   for(let i=h.slots.length-1;i>=0&&k>0;i--){const q=h.slots[i];if(!q||q.id!==id)continue;const m=Math.min(k,q.n);q.n-=m;k-=m;if(!q.n)h.slots[i]=null;}return true;}
 // kulübe deposu: ilk 4 slot yalnız yemek, 5. slot yalnız odun alır
 function hutOk(arr){arr.ok=(i,id)=>i<4?FOODS.includes(id):id==='log';return arr;}
-function lodgeTools(old,h){const a=Array(4).fill(null);a.ok=(i,id)=>id==='pick'||id==='axe';for(const q of old||[])if(q){const left=putInto(a,q.id,q.n,q.dur);if(left>0&&h)spawnItem(q.id,h.x+8,h.y+18,2,false,left,q.dur&&q.dur.slice(-left));}return a;}
+function lodgeTools(old,h){const ids=JH_TOOLS[(h&&h.kind)||'lodge'],a=Array(4).fill(null);a.ok=(i,id)=>ids.includes(id);for(const q of old||[])if(q){const left=putInto(a,q.id,q.n,q.dur);if(left>0&&h)spawnItem(q.id,h.x+8,h.y+18,2,false,left,q.dur&&q.dur.slice(-left));}return a;}
 function hutSlots(old,h){const a=hutOk(Array(5).fill(null));for(const q of old||[])if(q){const left=putInto(a,q.id,q.n,q.dur);if(left>0&&h)spawnItem(q.id,h.x+8,h.y+18,2,false,left);}return a;}
 function hutCount(h,id){return h.slots.reduce((t,q)=>t+(q&&q.id===id?q.n:0),0);}
 function nightIn(n){const h=n.hut;
@@ -2122,8 +2165,9 @@ function playerWater(c){const q=slots[ch.slot];if(!q||q.id!=='wbucket')return;
 // ---------- çiftçi ----------
 // Ekinleri hasat eder (hızlı), istenirse aynısını yeniden eker (hızlı), kuru ekinleri sular (yavaş: bir gündüzde ~9 tarla).
 const FARM_R=256,FARM_CAP=16,T_FAST=1.5,T_WATER=3,T_FILL=25; // tek kova x 2 sulama: 9 tarla için 5 kez kuyuya gider; doldurma yavaş, sulama hızlı
-const farmCrops=n=>{const[hx,hy]=hcen(n.hut);return crops.filter(c=>Math.hypot(c.tx*8+4-hx,c.ty*8+4-hy)<=FARM_R&&!((n.bad.get(c.ty*N+c.tx)||0)>now));};
-function nearWell(n){let b=null,bd=1e9;for(const w of wells){const d=Math.hypot(w.x+3-n.x,w.y+3-n.y);if(d<bd&&Math.hypot(w.x+3-hcen(n.hut)[0],w.y+3-hcen(n.hut)[1])<=FARM_R+64){bd=d;b=w;}}return b;}
+const farmCrops=n=>{const L=n.lodge&&n.lodge.kind==='farmhut'?n.lodge:null,r=L&&farmRect(L),[hx,hy]=hcen(n.hut); /* çiftçi yalnız kulübesinin önündeki dikdörtgende çalışır */
+  return crops.filter(c=>(r?inRect(r,c.tx,c.ty):Math.hypot(c.tx*8+4-hx,c.ty*8+4-hy)<=FARM_R)&&!((n.bad.get(c.ty*N+c.tx)||0)>now));};
+function nearWell(n){const H=n.lodge&&n.lodge.kind==='farmhut'?n.lodge:n.hut,[cx,cy]=hcen(H);let b=null,bd=1e9;for(const w of wells){const d=Math.hypot(w.x+3-n.x,w.y+3-n.y);if(d<bd&&Math.hypot(w.x+3-cx,w.y+3-cy)<=FARM_R+64){bd=d;b=w;}}return b;}
 const nearest=(n,arr)=>{let b=null,bd=1e9;for(const c of arr){const d=Math.hypot(c.tx*8+4-n.x,c.ty*8+4-n.y);if(d<bd){bd=d;b=c;}}return b;};
 function farmStep(n,dt,sp){
   if(n.act){const A=n.act;A.t-=dt*sp;if(A.kind==='water'&&rnd()<dt*8)parts.push({x:A.c.tx*8+1+rnd()*6,y:A.c.ty*8+1+rnd()*6,z:4+rnd()*2,vx:0,vy:0,vz:-4,c:[90,150,220],life:.5,s:.4});
@@ -2142,7 +2186,7 @@ function farmStep(n,dt,sp){
     return;}
   const dry=cs.filter(c=>!cropWet(c));
   if(!dry.length){n.task='Tarlalar bakımlı';const door=waitSpot(n);if(Math.hypot(n.x-door.x,n.y-door.y)>1.5)goPoint(n,door.x,door.y);else turnActor(n,Math.PI*.75,dt);return;}
-  if(!n.tools.length||n.tools.length>1){n.task='Kova almaya gidiyor';const B=bspot(n,n.toolBox,['bucket','wbucket'],0);if(go(B.tx,B.ty)&&!takeTools(n))stopWork(n,'Meslek kasasında kova kalmadı');return;}
+  if(!n.tools.length||n.tools.length>1){n.task='Kova almaya gidiyor';const B=bspot(n,n.toolBox,['bucket','wbucket'],0);if(go(B.tx,B.ty)&&!takeTools(n))stopWork(n,'Kulübede kova yok');return;}
   const full=n.tools.find(t=>t.id==='wbucket'&&t.dur>0);
   if(!full){const w=nearWell(n);if(!w)return stopWork(n,'Yakında kuyu yok');n.task='Kuyudan su alıyor';
     const[pdx,pdy]=w.pad||[w.tx+1,w.ty],ex=pdx*8+4,ey=pdy*8+4,east=walkTile(pdx,pdy);let at;
@@ -2407,7 +2451,7 @@ function feedFire(f){
   flyers.push({type,x0:ch.x,y0:ch.y,x1:f.x+3,y1:f.y+3,t:0,f,add:type==='log'?60:20});ch.busy=.55;
 }
 // ---------- inşa ----------
-const BUILDS=[{id:'road',w:1,h:1,inp:{stone:1},hits:3,multi:true},{id:'depot',w:1,h:1,inp:{plank:4},hits:5,multi:true},{id:'table',w:1,h:2,body:[1,1],acc:[[0,1]],inp:{log:4},hits:6},{id:'well',w:2,h:1,body:[1,1],acc:[[1,0]],inp:{stone:16,rope:4},hits:30},{id:'furnace',w:1,h:2,body:[1,1],acc:[[0,1]],inp:{stone:12},hits:8},{id:'lodge',w:3,h:3,body:[2,2],acc:[[0,2]],extra:[[2,1]],inp:{plank:40,stone:8,log:6},hits:18,zone:80},{id:'hut',w:2,h:3,body:[2,2],acc:[[0,2]],inp:{plank:48,stone:8,fiber:6},hits:16,hidden:true},{id:'house',w:3,h:3,body:[2,3],acc:[[2,1]],inp:{plank:56,stone:16},hits:22}]; /* eski kulübe menüden kalktı (eski kayıtlarda durur); yerine 2 kişilik 2x3 ev */
+const BUILDS=[{id:'road',w:1,h:1,inp:{stone:1},hits:3,multi:true},{id:'depot',w:1,h:1,inp:{plank:4},hits:5,multi:true},{id:'table',w:1,h:2,body:[1,1],acc:[[0,1]],inp:{log:4},hits:6},{id:'well',w:2,h:1,body:[1,1],acc:[[1,0]],inp:{stone:16,rope:4},hits:30},{id:'furnace',w:1,h:2,body:[1,1],acc:[[0,1]],inp:{stone:12},hits:8},{id:'lodge',w:3,h:3,body:[2,2],acc:[[0,2]],extra:[[2,1]],inp:{plank:24,stone:8},hits:18,zone:80,job:'forest'},{id:'ghut',w:2,h:3,body:[2,2],acc:[[0,2]],inp:{plank:24,stone:8},hits:16,zone:160,job:'gather'},{id:'fhut',w:2,h:3,body:[2,2],acc:[[0,2]],inp:{plank:24,stone:8},hits:16,pond:true,job:'fish'},{id:'farmhut',w:2,h:3,body:[2,2],acc:[[0,2]],inp:{plank:24,stone:8},hits:16,farm:true,job:'farm'},{id:'hhut',w:2,h:3,body:[2,2],acc:[[0,2]],inp:{plank:24,stone:8},hits:16,job:'hunt'},{id:'hut',w:2,h:3,body:[2,2],acc:[[0,2]],inp:{plank:48,stone:8,fiber:6},hits:16,hidden:true},{id:'house',w:3,h:3,body:[2,3],acc:[[2,1]],inp:{plank:56,stone:16},hits:22}]; /* eski kulübe menüden kalktı (eski kayıtlarda durur); yerine 2 kişilik 2x3 ev */
 let buildOpen=false,buildMode=null,ghost=null;
 const bodyR=(B,r)=>{const b=B.body||[B.w,B.h];return(r&1)&&b[0]!==b[1]?[b[1],b[0]]:b;}; /* döndürülmüş gövde boyutu */
 function footprintOk(tx,ty,w,h,B){
@@ -2417,6 +2461,7 @@ function footprintOk(tx,ty,w,h,B){
   for(let y=ty-ex;y<ty+(BB?BB[1]:h)+ex;y++)for(let x=tx-ex;x<tx+(BB?BB[0]:w)+ex;x++){if(!inb(x,y))return false;const T=tiles[y][x],acc=B&&B.acc&&accOf(B,buildRot).some(([ax,ay])=>ax===x-tx&&ay===y-ty);const xtra=B&&B.extra&&extraOf(B,buildRot).some(([ax,ay])=>ax===x-tx&&ay===y-ty);if(BB&&!acc&&!xtra&&(x-tx>=BB[0]||y-ty>=BB[1]||x<tx||y<ty))continue; // gövde ve erişim karesi dışındaki köşe kareler sayılmaz
     if((T.road||T.entry)&&!acc)return false; // yapı yola ve kulübe girişine kurulmaz; erişim karesi (yeşil üçgenli) yolun üstüne gelebilir
     if(!walkTile(x,y)||T.water||T.tree||T.rock||T.table||T.fire||T.chest||T.hut||T.furn||T.well||(T.pad&&!(acc&&B.id==='well'))||(T.entry&&!acc)||T.nest||plantsOn(x,y).length||(cx===x&&cy===y))return false;}
+  if(B&&B.pond){const[bw,bh]=bodyR(B,buildRot),pi=pondFor(tx*8+bw*4,ty*8+bh*4);if(pi<0||huts.some(h=>h.kind==='fhut'&&h.pond===pi))return false;}
   return true;
 }
 function startBuild(){
@@ -2433,6 +2478,8 @@ function makeBuild(B,tx,ty,rot=0){
   if(B.id==='house'){h.slots=hutSlots();h.res=[];h.gen=()=>houseVox(h,h.done?99:Math.floor(1+h.prog*21));h.ext=[h.x-3,h.y-3,h.x+h.w*8+3,h.y+h.h*8+3];}
   else if(B.id==='hut'){h.slots=hutSlots();h.gen=()=>hutVox(h,h.done?99:Math.floor(1+h.prog*17));h.ext=[h.x-1,h.y-1,h.x+17,h.y+17];}
   else if(B.id==='lodge'){h.slots=hutSlots();h.tools=lodgeTools();h.pile=0;h.gen=()=>hutVox(h,h.done?99:Math.floor(1+h.prog*17)).concat(h.done?pileVox(h):[]);h.ext=[h.x-10,h.y-10,h.x+26,h.y+26];}
+  else if(isJobHut(B.id)){h.tools=lodgeTools(null,h);h.gen=()=>hutVox(h,h.done?99:Math.floor(1+h.prog*17));h.ext=[h.x-1,h.y-1,h.x+17,h.y+17];
+    if(B.pond){const[bw,bh]=bodyR(B,h.rot);h.pond=pondFor(h.x+bw*4,h.y+bh*4);}}
   else if(B.id==='table'){const cut=()=>Math.floor(1+h.prog*5);h.gen=()=>h.done?[]:tableVox(h.x+1,h.y+1).filter(v=>v[2]<=cut());h.ext=[h.x,h.y,h.x+8,h.y+8];}
   else if(B.id==='depot'){h.road=true;/* inşaat sırasında üstünden geçilebilir */h.gen=()=>h.done?[]:depotFloor(h.x,h.y,h.prog);h.ext=[h.x,h.y,h.x+8,h.y+8];}
   else if(B.id==='road'){h.road=true;h.gen=()=>h.done?[]:roadVox(h.x,h.y,h.prog);h.ext=[h.x,h.y,h.x+8,h.y+8];}
@@ -2635,7 +2682,7 @@ function update(dt){
       else if(T.chest){openChest(T.chest);stopHitting();}
       else if(T.furn){openFurn(T.furn);stopHitting();}
       else if(T.fire){feedFire(T.fire);}
-      else if(T.hut&&T.hut.done&&T.hut.slots){openChest(T.hut);stopHitting();}
+      else if(T.hut&&T.hut.done&&(T.hut.slots||T.hut.tools)){openChest(T.hut);stopHitting();}
       else if(T.hut&&!T.hut.done)ch.swing={t:0,hit:false,lunge:clamp(d-8,0,3.4),build:T.hut};
       else if(!KIND[ch.tool]){texts.push({x:ch.x,y:ch.y,t:'Elinde alet yok',life:1.2});stopHitting();}
       else ch.swing={t:0,hit:false,lunge:clamp(d-8,0,3.4)};}
@@ -2880,7 +2927,7 @@ function draw(){
       for(const[mm,ox,oy]of pp)for(const[i,j,k,col]of MODELS[mm])cube(tb.x+3+ox+(i+.5)*.5*(1-c.slices*.12),tb.y+3+oy+(j+.5)*.5,5+drop+(k+.5)*.5,col,.5);}}
   if(ghost&&buildMode&&!isMulti()){const B=BUILDS.find(b=>b.id===buildMode),key=[B.id,ghost.tx,ghost.ty,buildRot].join();
     if(ghostV.key!==key){const o={tx:ghost.tx,ty:ghost.ty,x:ghost.tx*8,y:ghost.ty*8,bw:(B.body||[B.w])[0],bh:(B.body||[B.w,B.h])[1],rot:buildRot},x1=o.x+1,y1=o.y+1;
-      const V=B.id==='house'?houseVox(o):B.id==='hut'?hutVox(o):B.id==='lodge'?hutVox({...o,kind:'lodge'}).concat(pileVox({...o,pile:12})):B.id==='well'?wellVox(x1,y1):B.id==='furnace'?furnVox(x1,y1):B.id==='table'?tableVox(x1,y1):fireVox({x:x1,y:y1,fuel:0});
+      const V=B.id==='house'?houseVox(o):B.id==='hut'?hutVox(o):isJobHut(B.id)&&B.id!=='lodge'?hutVox({...o,kind:B.id}):B.id==='lodge'?hutVox({...o,kind:'lodge'}).concat(pileVox({...o,pile:12})):B.id==='well'?wellVox(x1,y1):B.id==='furnace'?furnVox(x1,y1):B.id==='table'?tableVox(x1,y1):fireVox({x:x1,y:y1,fuel:0});
       ghostV={key,V:rv(o,V).filter((v,i)=>!isHome(B.id)||i%2===0)};}
     const ok=footprintOk(ghost.tx,ghost.ty,B.w,B.h,B)&&canCraft(B),tc=ok?[120,230,110]:[240,90,70];
     for(const[x,y,z,c]of ghostV.V)cube(x+.5,y+.5,z+.5,mix(c,tc,.35),1);}
@@ -2916,11 +2963,19 @@ function draw(){
   ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,VW,VH);ctx.lineJoin='round';
   const zoneRing=(cx,cy,r)=>{ctx.beginPath();for(let k=0;k<=48;k++){const a=k/48*6.283,[x,y]=P(cx+Math.cos(a)*r,cy+Math.sin(a)*r,1.2);k?ctx.lineTo(x,y):ctx.moveTo(x,y);}
     ctx.fillStyle='rgba(255,214,70,.10)';ctx.fill();ctx.strokeStyle='#ffd84a';ctx.lineWidth=Math.max(2,a*.5);ctx.setLineDash([a*2,a*1.2]);ctx.stroke();ctx.setLineDash([]);}; // ormancı etki alanı (sarı)
-  if(chestO&&chestO.kind==='lodge'){const[zx,zy]=zoneOf(chestO);zoneRing(zx,zy,80);}
+  const zoneRect=(r,bad)=>{const[x0,y0,x1,y1]=r,C=[P(x0*8,y0*8,1.2),P((x1+1)*8,y0*8,1.2),P((x1+1)*8,(y1+1)*8,1.2),P(x0*8,(y1+1)*8,1.2)];ctx.beginPath();C.forEach((c,i)=>i?ctx.lineTo(c[0],c[1]):ctx.moveTo(c[0],c[1]));ctx.closePath();
+    ctx.fillStyle='rgba(255,214,70,.10)';ctx.fill();ctx.strokeStyle='#ffd84a';ctx.lineWidth=Math.max(2,a*.5);ctx.setLineDash([a*2,a*1.2]);ctx.stroke();ctx.setLineDash([]);}; /* çiftçi alanı */
+  const zonePond=(pi,bad)=>{const L=pondTiles()[pi]||[],IN=new Set(L.map(([x,y])=>y*N+x)),col=bad?'#ff7a66':'#ffd84a'; /* balıkçı kulübesinin göleti: su kareleri boyanır, kenarı kesik çizgi */
+    ctx.fillStyle=bad?'rgba(255,110,90,.16)':'rgba(255,214,70,.16)';for(const[x,y]of L){poly(ctx,diamond(P,x*8,y*8,8,1.2));ctx.fill();}
+    ctx.beginPath();for(const[x,y]of L)for(const[dx,dy,ax,ay,bx,by]of[[0,-1,0,0,1,0],[1,0,1,0,1,1],[0,1,0,1,1,1],[-1,0,0,0,0,1]])if(!IN.has((y+dy)*N+x+dx)){const p0=P((x+ax)*8,(y+ay)*8,1.2),p1=P((x+bx)*8,(y+by)*8,1.2);ctx.moveTo(p0[0],p0[1]);ctx.lineTo(p1[0],p1[1]);}
+    ctx.strokeStyle=col;ctx.lineWidth=Math.max(2,a*.5);ctx.setLineDash([a*1.6,a*1]);ctx.stroke();ctx.setLineDash([]);};
+  if(chestO&&isJobHut(chestO.kind)){const B=BUILDS.find(b=>b.id===chestO.kind);if(B.zone){const[zx,zy]=zoneOf(chestO);zoneRing(zx,zy,B.zone);}if(B.farm)zoneRect(farmRect(chestO));if(B.pond&&chestO.pond>=0)zonePond(chestO.pond);}
   if(isMulti()){ctx.strokeStyle='#8ef07a';ctx.lineWidth=Math.max(1.5,a*.4);for(const[x,y]of roadSel){poly(ctx,diamond(P,x*8,y*8,8,1));ctx.stroke();}}
   if(ghost){const B=BUILDS.find(b=>b.id===buildMode);ctx.strokeStyle=gOk?'#8ef07a':'#ff7a66';ctx.lineWidth=Math.max(1.5,a*.4);
     if(B.acc)for(const[ax,ay]of accOf(B,buildRot)){poly(ctx,diamond(P,(ghost.tx+ax)*8,(ghost.ty+ay)*8,8,1));ctx.stroke();}else{poly(ctx,diamond(P,ghost.tx*8,ghost.ty*8,B.w*8,1,B.h*8));ctx.stroke();}
     if(B.zone)zoneRing(ghost.tx*8+bodyR(B,buildRot)[0]*4,ghost.ty*8+bodyR(B,buildRot)[1]*4,B.zone);
+    if(B.farm)zoneRect(farmRectAt(ghost.tx,ghost.ty,B,buildRot));
+    if(B.pond){const pi=pondFor(ghost.tx*8+bodyR(B,buildRot)[0]*4,ghost.ty*8+bodyR(B,buildRot)[1]*4);if(pi>=0)zonePond(pi,huts.some(h=>h.kind==='fhut'&&h.pond===pi));}
     for(const[ax,ay]of extraOf(B,buildRot)){poly(ctx,diamond(P,(ghost.tx+ax)*8,(ghost.ty+ay)*8,8,1));ctx.stroke();}
     if(B.acc){const X=ghost.tx*8,Y=ghost.ty*8,[bw,bh]=bodyR(B,buildRot),col=gOk?'#8ef07a':'#ff7a66'; // gövde çerçevesi + erişim karesinde yapıya bakan içi boş üçgen
       poly(ctx,diamond(P,X,Y,bw*8,1,bh*8));ctx.strokeStyle=col;ctx.stroke();
@@ -2949,7 +3004,7 @@ function draw(){
     ctx.lineCap='round';ctx.stroke();ctx.restore();} // açık kulübe sarı çerçeveyle işaretlenir
   for(const c of corpses){const[kx,ky]=P(c.x,c.y,9);skullIcon(kx,ky+Math.sin(now*2)*2,Math.max(9,a*2.2));}
   const sel=npcO||(pick&&pick.npc);
-  if(sel){const WK=sel.job&&JOBS[sel.job].worker;for(const[B,col,lab]of WK?[[sel.toolBox,'#7cc6ea','Yemek'],[sel.prodBox,'#8ef07a','Odun'],[sel.gearBox,'#f2b04a','El aleti']]:[[sel.toolBox,'#7cc6ea','Meslek'],[sel.prodBox,'#8ef07a','Ürün']]){if(!boxOk(B))continue;
+  if(sel){const WK=sel.job&&JOBS[sel.job].worker;for(const[B,col,lab]of WK?[[sel.toolBox,'#7cc6ea','Yemek'],[sel.prodBox,'#8ef07a','Odun'],[sel.gearBox,'#f2b04a','El aleti']]:[[sel.toolBox,'#7cc6ea','Meslek'],[sel.prodBox,'#8ef07a','Ürün']]){if(!boxOk(B)||B.jh)continue;
     for(const c of B.depot?B.cells:[B]){poly(ctx,diamond(P,c.tx*8,c.ty*8,8,1));ctx.strokeStyle=col;ctx.lineWidth=Math.max(1.5,a*.4);ctx.stroke();}
     const C0=B.depot?B.cells[0]:B,[lx2,ly2]=P(C0.tx*8+4,C0.ty*8+4,8);ctx.font='700 12px system-ui,sans-serif';ctx.fillStyle=col;ctx.fillText(T(lab),lx2,ly2);}}
   if(pick)for(const c of[...chests,...depots]){poly(ctx,diamond(P,c.tx*8,c.ty*8,8,1));ctx.strokeStyle=`rgba(255,226,130,${.5+.4*Math.sin(now*6)})`;ctx.lineWidth=Math.max(1.5,a*.4);ctx.stroke();}
@@ -3000,10 +3055,10 @@ function slotBtn(q){const b=document.createElement('button');b.className='slot';
 const bagEl=document.getElementById('bagp');
 function slotEl(i,pulse){const q=slots[i],b=slotBtn(q);b.dataset.si=i;
   if(q){if(ch.slot===i&&HANDY(q.id))b.classList.add('sel');if(q.id===pulse)b.classList.add('pulse');
-    holdable(b,()=>{if(drag&&drag.on)return;if(chestO)openSplit(slots,i,()=>chestO&&chestO.slots,b);else if(furnO&&furnSlotFor(furnO,q.id))openSplit(slots,i,()=>furnO&&furnSlotFor(furnO,q.id),b);});
+    holdable(b,()=>{if(drag&&drag.on)return;if(chestO)openSplit(slots,i,()=>chestO&&(chestO.tools&&chestO.tools.ok(0,q.id)?chestO.tools:isJobHut(chestO.kind)?null:chestO.slots),b);else if(furnO&&furnSlotFor(furnO,q.id))openSplit(slots,i,()=>furnO&&furnSlotFor(furnO,q.id),b);});
     b.addEventListener('pointerdown',e=>{drag={i,x:e.clientX,y:e.clientY,on:false,g:null};});
     b.onclick=()=>{if(performance.now()-dragEnd<350)return;
-      if(chestO){moveSlot(slots,i,chestO.tools&&(q.id==='axe'||q.id==='pick')?chestO.tools:chestO.slots);if(chestO.tools)renderChest();return;}if(furnO){furnPut(i);return;}
+      if(chestO){if(isJobHut(chestO.kind)&&!chestO.tools.ok(0,q.id)){toast('Kulübeye yalnız el aleti konur');return;}moveSlot(slots,i,chestO.tools&&chestO.tools.ok(0,q.id)?chestO.tools:chestO.slots);if(chestO.tools)renderChest();return;}if(furnO){furnPut(i);return;}
       if(HANDY(q.id)){
         if(ch.slot===i){ch.slot=-1;ch.tool=null;stopHitting();renderBar();hideName();toast('Elin boş');return;} // seçili alete tekrar dokunmak: eli boşalt
         ch.slot=i;ch.tool=q.id;renderBar();showName(i);if(KIND[q.id]==='seed')toast(NAMES[q.id]+': ekmek için çapalanmış kareye dokun');else if(KIND[q.id]==='place')toast(NAMES[q.id]+' koymak için bir kareye dokun');}
@@ -3113,7 +3168,7 @@ function renderBuild(){
 let chestO=null;
 const chestEl=document.getElementById('chestp'),cgridEl=document.getElementById('cgrid');
 document.getElementById('xclose').onclick=()=>closeChest();
-function openChest(c,cell){if(furnO)closeFurn();chestO=c;if(c.depot){c.focus=cell||null;depAllowOpen=false;}document.querySelector('#chestp h2').textContent=T(c.depot?'Depo'+(c.cells.length>1?` · ${c.cells.length} kare`:''):c.kind==='lodge'||c.kind==='hut'?'':c.kind==='house'?'Ev':'Kasa');chestEl.classList.toggle('hu',c.kind==='hut'||c.kind==='lodge');chestEl.classList.toggle('tl',false);chestEl.classList.toggle('dp',!!c.depot);cgridEl.style.gridTemplateColumns=c.kind==='lodge'?'auto auto auto':c.kind==='hut'?'auto auto':`repeat(${c.depot?Math.min(4,c.slots.length):c.slots.length===8?4:3},auto)`;if(menuTb)closeMenu();buildOpen=false;buildMode=null;ghost=null;renderBuild();renderChest();renderBar();}
+function openChest(c,cell){if(furnO)closeFurn();chestO=c;if(c.depot){c.focus=cell||null;depAllowOpen=false;}document.querySelector('#chestp h2').textContent=T(c.depot?'Depo'+(c.cells.length>1?` · ${c.cells.length} kare`:''):isJobHut(c.kind)||c.kind==='hut'?'':c.kind==='house'?'Ev':'Kasa');chestEl.classList.toggle('hu',c.kind==='hut'||isJobHut(c.kind));chestEl.classList.toggle('tl',false);chestEl.classList.toggle('dp',!!c.depot);cgridEl.style.gridTemplateColumns=isJobHut(c.kind)?'auto auto auto':c.kind==='hut'?'auto auto':`repeat(${c.depot?Math.min(4,c.slots.length):c.slots.length===8?4:3},auto)`;if(menuTb)closeMenu();buildOpen=false;buildMode=null;ghost=null;renderBuild();renderChest();renderBar();}
 function closeChest(){chestO=null;closeSplit();renderChest();renderBar();}
 const HUT_FOOD_SVG='<svg viewBox="0 0 24 24" width="26" height="26" aria-label="Yemek"><circle cx="12" cy="12" r="11" fill="#ffd34a" stroke="#5b4113" stroke-width="1.5"/><path d="M8.5 5v5.2M7 5v4.2c0 1 .7 1.6 1.5 1.6S10 10.2 10 9.2V5M8.5 10.8V19" stroke="#3a2a10" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M15.5 5c1.8 1.4 2 4.6.2 6.6h-.2V19" stroke="#3a2a10" stroke-width="1.6" fill="#3a2a10" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const HUT_FIRE_SVG='<svg viewBox="0 0 24 24" width="28" height="28" aria-label="Odun"><path d="M12 2.5c.6 3.3 4.8 5.2 4.8 10.2a4.8 4.8 0 0 1-9.6 0c0-2.4 1.2-3.6 2.2-4.8.3 1.6 1 2.4 1.9 2.8-.4-3.1.1-5.6.7-8.2z" fill="#f2792b" stroke="#7a2d0c" stroke-width="1.2" stroke-linejoin="round"/><path d="M12 11.5c.4 1.6 2.4 2.5 2.4 4.6a2.4 2.4 0 0 1-4.8 0c0-1.2.7-2 1.3-2.6.1.8.5 1.2 1 1.4-.2-1.3 0-2.4.1-3.4z" fill="#ffd34a"/><rect x="5.5" y="19.5" width="13" height="2.2" rx="1" fill="#8a5a30"/></svg>';
@@ -3121,15 +3176,15 @@ const HUT_TOOL_SVG='<svg viewBox="2 2 20 20" width="30" height="30" aria-label="
 function renderChest(){
   chestEl.classList.toggle('on',!!chestO);if(!chestO)return;cgridEl.innerHTML='';
   const box=chestO,g2=document.getElementById('cgrid2');g2.innerHTML='';
-  if(box.tools&&box.kind!=='lodge')box.tools.forEach((q,i)=>{const b=slotBtn(q);if(q){b.onclick=()=>{moveSlot(box.tools,i,slots);renderChest();};holdable(b,()=>openSplit(box.tools,i,()=>slots,b));}g2.appendChild(b);});
+  if(box.tools&&!isJobHut(box.kind))box.tools.forEach((q,i)=>{const b=slotBtn(q);if(q){b.onclick=()=>{moveSlot(box.tools,i,slots);renderChest();};holdable(b,()=>openSplit(box.tools,i,()=>slots,b));}g2.appendChild(b);});
   const sb=i=>{const q=box.slots[i],b=slotBtn(q);if(q){b.onclick=()=>moveSlot(box.slots,i,slots);holdable(b,()=>openSplit(box.slots,i,()=>slots,b));}return b;};
   if(isHome(box.kind)){ // yemek 2x2, yakıt 1 slot; ormancı kulübesinde yalnız 2x2 alet slotu (içinde kimse yaşamaz)
     const tb=i=>{const q=box.tools[i],b=slotBtn(q);if(q){b.onclick=()=>{moveSlot(box.tools,i,slots);renderChest();};holdable(b,()=>openSplit(box.tools,i,()=>slots,b));}return b;};
-    const G=box.kind==='lodge'?[]:[[HUT_FOOD_SVG,[0,1,2,3],sb,1],[HUT_FIRE_SVG,[4],sb,0]];if(box.kind==='lodge'&&box.tools)G.push([HUT_TOOL_SVG,[0,1,2,3],tb,1]);
+    const G=isJobHut(box.kind)?[]:[[HUT_FOOD_SVG,[0,1,2,3],sb,1],[HUT_FIRE_SVG,[4],sb,0]];if(isJobHut(box.kind)&&box.tools)G.push([HUT_TOOL_SVG,[0,1,2,3],tb,1]);
     for(const[ico,ids,mk,sq]of G){const g=document.createElement('div');g.className='hgrp';
       const ic=document.createElement('div');ic.className='hico';ic.innerHTML=ico;g.appendChild(ic);const r=document.createElement('div');r.className=sq?'hsq':'hrow';for(const i of ids)r.appendChild(mk(i));g.appendChild(r);cgridEl.appendChild(g);}}
   else chestO.slots.forEach((q,i)=>cgridEl.appendChild(sb(i)));
-  if(isHome(box.kind)&&box.kind!=='lodge'){const R2=(box.res||(box.npc?[box.npc]:[])).filter(Boolean),w=document.createElement('div');w.className='hres'; /* evde kalanlar: dokununca kişinin penceresi açılır */
+  if(isHome(box.kind)&&!isJobHut(box.kind)){const R2=(box.res||(box.npc?[box.npc]:[])).filter(Boolean),w=document.createElement('div');w.className='hres'; /* evde kalanlar: dokununca kişinin penceresi açılır */
     const t=document.createElement('div');t.className='hrt';t.textContent=T('Evde kalanlar');w.appendChild(t);
     if(!R2.length){const e=document.createElement('small');e.textContent=T('Henüz kimse yok');w.appendChild(e);}
     for(const n of R2){const b=document.createElement('button');b.appendChild(hatIcon(n));const tx=document.createElement('span');tx.className='ht';tx.innerHTML='<b></b><small></small>';b.appendChild(tx);
@@ -3221,18 +3276,24 @@ function renderNpc(full){
   const st=document.getElementById('nst');st.textContent=T(npcStatus(n));st.classList.toggle('warn',!!n.alert);
   const gc={};for(const t of n.gear||[])gc[t.id]=(gc[t.id]||0)+1;
   const c0=Object.entries(n.carry).concat(Object.entries(gc)).filter(([,v])=>v>0).map(([k,v])=>`${v} ${NAMES[k].toLowerCase()}`).join(', ');
-  document.getElementById('ninfo').textContent=T((n.job?(JOBS[n.job].worker?`Üstünde: ${c0||'boş'} · Kulübelere en az ${WK_FOOD} yemek ve ${WK_LOG} kütük taşır · Meslek kulübelerinde her aletten en az ${LODGE_MIN} tane tutar`:`Üstünde: ${c0||'boş'} (${carried(n)}/${JOBS[n.job].cap}) · Alet: ${n.tools.length?n.tools.length+' '+NAMES[n.tools[0].id].toLowerCase():'yok'}`):'Bir iş seç. Sonra aşağıdan iki kasa bağla.')+(npcNeeds(n)?' · '+npcNeeds(n):''));
+  document.getElementById('ninfo').textContent=T((n.job?(JOBS[n.job].worker?`Üstünde: ${c0||'boş'} · Kulübelere en az ${WK_FOOD} yemek ve ${WK_LOG} kütük taşır · Meslek kulübelerinde her aletten en az ${LODGE_MIN} tane tutar`:`Üstünde: ${c0||'boş'} (${carried(n)}/${JOBS[n.job].cap}) · Alet: ${n.tools.length?n.tools.length+' '+NAMES[n.tools[0].id].toLowerCase():'yok'}`):'Bir iş seç. Sonra aşağıdan ürün kasasını bağla.')+(npcNeeds(n)?' · '+npcNeeds(n):''));
   {const F=n.job&&JOBS[n.job].farmer;document.getElementById('nrep').classList.toggle('on',!!F);document.getElementById('nrepc').checked=!!n.replant;}
   const FO=n.job==='forest'&&n.lodge;npcEl.querySelector('.boxes').style.display=n.job==='forest'?'none':''; /* ormancı kasa bağlamaz: aletleri ve odun yığını kulübesinde */
   if(FO){const h=n.lodge,[zx,zy]=zoneOf(h),zt=trees.filter(t=>t.state==='up'&&Math.hypot(t.x+1-zx,t.y+1-zy)<=80);document.getElementById('ninfo').textContent=T(`Ormancı · Depo: ${h.pile||0}/${PILE_MAX} kütük · Bölgede ${zt.filter(t=>!t.planted||t.g>=1).length} ağaç, ${zt.filter(t=>t.planted&&t.g<1).length} fidan`);}
   if(!full&&npcBuilt===n)return; // düğmeler yalnızca gerektiğinde yeniden kurulur, dokunurken kaybolmasınlar
   npcBuilt=n;
   const jb=document.getElementById('njobs');jb.innerHTML='';
-  for(const[k,J]of Object.entries(JOBS)){const b=document.createElement('button');b.appendChild(cico(J.tool||J.icon));b.append(T(J.name));if(n.job===k)b.classList.add('on');
-    b.onclick=()=>{if(k==='forest'&&n.job!==k){const L=findLodge(n);if(!L){toast('Önce boş bir ormancı kulübesi kur');return;}n.lodge=L;n.atLodge=false;}
-      n.job=n.job===k?null:k;n.alert=null;n.fv={};n.act=null;n.park=null;n.target=null;n.spot=null;n.ftile=null;n.fspot=null;n.route=[];toast(n.job?`${n.name}: ${J.name}`:`${n.name} işsiz`);renderNpc(true);};jb.appendChild(b);}
-  const WK=n.job&&JOBS[n.job].worker,BX=npcEl.querySelector('.boxes');BX.classList.toggle('b3',!!WK);for(const id of WK?['nbp','nbt','nbg']:['nbt','nbp','nbg'])BX.appendChild(document.getElementById(id));document.getElementById('nbg').style.display=WK?'':'none';
-  for(const[id,key,lab]of WK?[['nbp','prodBox','Odun deposu'],['nbt','toolBox','Yemek deposu'],['nbg','gearBox','El aleti deposu']]:[['nbt','toolBox','Meslek kasası'],['nbp','prodBox','Ürün kasası']]){const b=document.getElementById(id);b.innerHTML='';b.appendChild(cico('chest'));
+  for(const k of['gather','farm','forest','hunt','fish','work','mine']){const J=JOBS[k];const b=document.createElement('button');b.appendChild(cico(J.tool||J.icon));b.append(T(J.name));if(n.job===k)b.classList.add('on');
+    const cap=JOBHUT[k]?jobHutCount(k):null,used=npcs.filter(m=>m.job===k).length; /* meslek başına en fazla kulübe sayısı kadar kişi: 0/2 */
+    if(J.soon){const sm=document.createElement('small');sm.textContent=T('Yakında');b.appendChild(sm);b.classList.add('off');}
+    else if(cap!=null){const sm=document.createElement('small');sm.textContent=`${used}/${cap}`;b.appendChild(sm);if(n.job!==k&&used>=cap)b.classList.add('off','full');}
+    b.onclick=()=>{if(J.soon){toast('Maden kulübesi gelince açılacak');return;}
+      let L=null;if(n.job!==k&&JOBHUT[k]){L=findJobHut(n,k);if(!L){toast(jobHutCount(k)?`Boş ${NAMES[JOBHUT[k]].toLowerCase()} yok`:`Önce bir ${NAMES[JOBHUT[k]].toLowerCase()} kur`);return;}}
+      returnTools(n);if(n.gear&&n.gear.length){for(const t of n.gear)spawnItem(t.id,n.x,n.y,2,false,1,MAXD[t.id]?[t.dur]:null);n.gear=[];}
+      if(n.toolBox&&n.toolBox.jh)n.toolBox=null;n.lodge=L;n.atLodge=false;
+      n.job=n.job===k?null:k;n.alert=null;n.fv={};n.act=null;n.park=null;n.target=null;n.spot=null;n.ftile=null;n.fspot=null;n.kill=null;n.route=[];toast(n.job?`${n.name}: ${J.name}`:`${n.name} işsiz`);renderNpc(true);};jb.appendChild(b);}
+  const WK=n.job&&JOBS[n.job].worker,HJ=!WK,BX=npcEl.querySelector('.boxes');BX.classList.toggle('b3',!!WK);for(const id of WK?['nbp','nbt','nbg']:['nbt','nbp','nbg'])BX.appendChild(document.getElementById(id));document.getElementById('nbg').style.display=WK?'':'none';document.getElementById('nbt').style.display=HJ?'none':''; /* meslek kulübesi olanlar aletini kulübeden alır: yalnız ürün kasası bağlanır */
+  for(const[id,key,lab]of WK?[['nbp','prodBox','Odun deposu'],['nbt','toolBox','Yemek deposu'],['nbg','gearBox','El aleti deposu']]:HJ?[['nbp','prodBox','Ürün kasası']]:[['nbt','toolBox','Meslek kasası'],['nbp','prodBox','Ürün kasası']]){const b=document.getElementById(id);b.innerHTML='';b.appendChild(cico('chest'));
     const ok=boxOk(n[key]),sp=document.createElement('span'),sm=document.createElement('small');sm.textContent=T(ok?'Bağlı · değiştir':'Seçmek için dokun');
     sp.append(T(lab),document.createElement('br'),sm);b.appendChild(sp);b.classList.toggle('ok',ok);
     b.onclick=()=>startPick(n,key);}
@@ -3273,7 +3334,7 @@ function saveGame(){if(noSave||!tiles)return;try{
     fu:furns.map(f=>[f.tx,f.ty,f.fs[0],f.os[0],f.out[0],f.cur,f.t,f.rot||0,f.acc?1:0,f.lock||0]),
     hu:huts.map(h=>({tools:h.tools||null,pile:h.pile||0,k:h.kind,rot:h.rot||0,tx:h.tx,ty:h.ty,prog:h.prog,done:h.done,slots:h.slots||null,lit:!!h.lit})),
     np:npcs.map(n=>({name:n.name,hut:idxOf(huts,n.hut),lg:n.lodge?idxOf(huts,n.lodge):null,x:n.x,y:n.y,ang:n.ang,pal:n.pal,job:n.job,tb:idxOf(chests,n.toolBox),pb:idxOf(chests,n.prodBox),tbd:n.toolBox&&n.toolBox.depot?[n.toolBox.cells[0].tx,n.toolBox.cells[0].ty]:null,pbd:n.prodBox&&n.prodBox.depot?[n.prodBox.cells[0].tx,n.prodBox.cells[0].ty]:null,gb:idxOf(chests,n.gearBox),gbd:n.gearBox&&n.gearBox.depot?[n.gearBox.cells[0].tx,n.gearBox.cells[0].ty]:null,gear:n.gear||[],
-      look:n.look,gday:n.gday,gfocus:n.gfocus,glast:n.glast,replant:!!n.replant,hungry:n.hungry||0,arriving:!!n.arriving,fresh:!!n.fresh,thrown:n.thrown||null,tools:n.tools,carry:n.carry,home:n.home,visible:n.visible,alert:n.alert,fire:n.fire,fed:n.fed,spd:n.spd,hc:n.hc||0,task:n.task})),
+      look:n.look,owe:n.owe||0,gday:n.gday,gfocus:n.gfocus,glast:n.glast,replant:!!n.replant,hungry:n.hungry||0,arriving:!!n.arriving,fresh:!!n.fresh,thrown:n.thrown||null,tools:n.tools,carry:n.carry,home:n.home,visible:n.visible,alert:n.alert,fire:n.fire,fed:n.fed,spd:n.spd,hc:n.hc||0,task:n.task})),
     co:corpses.map(c=>[c.x,c.y,c.ang,c.t0,c.who,c.ht]),
     dp:depots.map(c=>[c.tx,c.ty,c.item,c.allow]),
     it:items.map(i=>[i.type,i.x,i.y,i.n||1,i.dur||null])};
@@ -3331,6 +3392,9 @@ function loadGame(D0){let D=D0;if(!D)try{D=JSON.parse(localStorage.getItem(SAVE_
     const n={hut:h,route:[],swing:null,cd:0,ph:0,moving:false,sitting:false,target:null,bad:new Map(),tool:null,check:0,...d,toolBox:chests[d.tb]||depotAt(d.tbd)||null,prodBox:chests[d.pb]||depotAt(d.pbd)||null,gearBox:chests[d.gb]||depotAt(d.gbd)||null};n.x=clamp(n.x,4,S-4);n.y=clamp(n.y,4,S-4);
     n.lodge=d.lg!=null?huts[d.lg]||null:null;if(h.kind==='lodge'){n.lodge=h;n.job='forest';} /* eski kayıt: kulübede yaşayan ormancı */
     delete n.tb;delete n.pb;delete n.tbd;delete n.pbd;delete n.gb;delete n.gbd;delete n.lg;n.hut=h;npcs.push(n);if(h.res)h.res.push(n);else h.npc=n;}
+  for(const n of npcs){ /* eski kayıt: oduncu kalktı, madenci şimdilik yok; kulübesi olmayan meslekler işsiz kalır, aletleri kasalarına döner */
+    if(n.job==='wood'||n.job==='mine'){returnTools(n);n.job=null;n.lodge=null;continue;}
+    const JK=JOBHUT[n.job];if(JK&&!(n.lodge&&n.lodge.kind===JK)){n.lodge=findJobHut(n);if(!n.lodge){returnTools(n);n.job=null;}}}
   for(const[type0,x,y,n0,dur]of D.it){const type=type0==='table'?'log':type0,n=type0==='table'?n0*4:n0;items.push({type,x,y,z:1,vx:0,vy:0,vz:0,t:1,sc:1,n,dur});}
   for(let ty=0;ty<N;ty++)for(let tx=0;tx<N;tx++){updTile(tx,ty);markDirty(tx,ty);}
   const noTable=arr=>{if(!arr)return;for(let i=0;i<arr.length;i++){const q=arr[i];if(q&&q.id==='table'){arr[i]=null;putInto(arr,'log',q.n*4);}}};
