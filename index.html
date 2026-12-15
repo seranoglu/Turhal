@@ -82,6 +82,7 @@ button:focus-visible{outline:2px solid var(--hay);outline-offset:2px}
 #set input[type=range]:disabled{opacity:.4}
 #mvolv{width:30px;text-align:right;font-size:13px;font-variant-numeric:tabular-nums;opacity:.85}
 #set input:focus-visible{outline:2px solid var(--hay);outline-offset:2px}
+#set .vtog{width:100%;margin:6px 0 0;text-align:left;font-weight:700}#vset{display:none}#vset.on{display:block}#vset .row{flex-wrap:wrap}#vset .seg button{padding:0 8px}#fpsm{position:fixed;left:calc(max(10px,env(safe-area-inset-left)) + 4px);bottom:calc(max(10px,env(safe-area-inset-bottom)) + 74px);z-index:5;font:700 13px ui-monospace,monospace;color:#bfffa8;background:rgba(0,0,0,.55);padding:3px 7px;border-radius:6px;pointer-events:none;display:none}#fpsm.on{display:block}
 #set .seg{display:flex;gap:4px;flex:none}#set .seg button{min-height:36px;min-width:0;padding:0 10px;font-size:13px}#set .seg button.on{border-color:var(--hay);background:#3a3420;color:var(--hay)}
 #set .danger{width:100%;margin-top:8px;background:#7a2a20;border-color:#d4604c}
 #bye{position:fixed;inset:0;display:none;place-items:center;background:rgba(6,10,14,.82);z-index:6}
@@ -121,10 +122,17 @@ button:focus-visible{outline:2px solid var(--hay);outline-offset:2px}
   <div id="clockw"><canvas id="clock" width="136" height="136" aria-label="Gündüz gece saati"></canvas></div>
   <div class="tr"><button id="bbtn" aria-label="İnşa menüsü" title="İnşa"></button><button id="reset" aria-label="Ayarlar">⚙</button></div>
 </div>
+<div id="fpsm">-- FPS</div>
 <div id="set" class="panel" aria-label="Ayarlar"><header><h2>Ayarlar</h2><button id="sclose" aria-label="Kapat">×</button></header>
   <label class="row"><span><b>Hile modu</b><small>İnşa ve üretim malzeme harcamadan, bedava yapılır.</small></span><input type="checkbox" id="cheat"></label>
   <label class="row"><span><b>Müzik</b></span><input type="checkbox" id="music"></label>
   <div class="row vol"><span><b>Ses</b></span><input type="range" id="mvol" min="0" max="100" step="1" aria-label="Müzik sesi"><output id="mvolv">45</output></div>
+  <button id="vtog" class="vtog">▸ Video ayarları</button>
+  <div id="vset">
+  <label class="row"><span><b>FPS göstergesi</b><small>Ekranın köşesinde saniyedeki kare sayısını gösterir.</small></span><input type="checkbox" id="vfps"></label>
+  <div class="row"><span><b>Kare hızı sınırı</b><small>Düşük değer ekran kartını daha az yorar.</small></span><div class="seg" id="vlim"><button data-v="30">30</button><button data-v="60">60</button><button data-v="120">120</button><button data-v="0">Sınırsız</button></div></div>
+  <div class="row"><span><b>Çözünürlük</b><small>Düşük çözünürlük daha hafif ama biraz bulanık.</small></span><div class="seg" id="vres"><button data-v="0.5">%50</button><button data-v="0.75">%75</button><button data-v="1">%100</button><button data-v="hi">Yüksek</button></div></div>
+  </div>
   <div class="row" id="lang"><span><b>Dil</b></span><div class="seg"><button data-l="tr">Türkçe</button><button data-l="en">English</button></div></div>
   <button id="smed">Harita editörü</button>
   <button id="sday">1 gün geçir</button>
@@ -281,6 +289,7 @@ const EN_NAMES={sword:'Iron sword',fish:'Mullet',rod:'Fishing rod',honeycomb:'Ho
 const EN_JOBS={'Balıkçı':'Fisher',Oduncu:'Woodcutter',Madenci:'Miner','Toplayıcı':'Gatherer','Çiftçi':'Farmer','Ormancı':'Forester','Avcı':'Hunter','İşçi':'Worker'};
 const EN_WORDS={balta:'axe',kazma:'pickaxe',cirit:'javelin',kova:'bucket','kütük':'log',yemek:'food',bal:'honey',et:'meat',lif:'fiber','böğürtlen':'blackberry','taş':'stone',sn:'s'};
 const EN={
+"Video ayarları":"Video settings","FPS göstergesi":"FPS counter","Ekranın köşesinde saniyedeki kare sayısını gösterir.":"Shows frames per second in the corner of the screen.","Kare hızı sınırı":"Frame rate limit","Düşük değer ekran kartını daha az yorar.":"A lower value puts less load on the graphics card.","Sınırsız":"Unlimited","Çözünürlük":"Resolution","Düşük çözünürlük daha hafif ama biraz bulanık.":"Lower resolution is lighter but a bit blurry.","Yüksek":"High","▸ Video ayarları":"▸ Video settings",
 "Demir kılıç":"Iron sword","Örse gidiyor":"Going to the anvil","Ocağa gidiyor":"Going to the furnace","Uygun ocak yok":"No free furnace","Ocağa ulaşamıyor":"Can't reach the furnace","Ürün kasasında her silahtan 4 tane var":"The product chest has 4 of every weapon",
 "Hammadde kasası için bir kasaya ya da depoya dokun (sürükleyerek gez)":"Tap a chest or depot for the raw material chest (drag to look around)","Bu kasa zaten bağlı":"This chest is already linked","Hammadde kasası bağlandı":"Raw material chest linked","Hammadde kasası ekle":"Add raw material chest",
 "Marangoz":"Carpenter","Demirci":"Blacksmith","Hammadde kasası":"Raw material chest","Hammadde kasası bağlanmayı bekliyor":"Waiting for a raw material chest","Boş tezgah yok":"No free crafting table","Demirci örsü yok":"No blacksmith anvil","Örsün başında bekliyor: demirci tarifleri yakında":"Waiting at the anvil: blacksmith recipes coming soon","Hammadde kasasında malzeme yetmiyor":"Not enough materials in the raw material chest","Ürün kasasında her aletten 4 tane var":"The product chest has 4 of every tool","Hammaddeyi kasaya geri koyuyor":"Returning materials to the chest","Tezgaha gidiyor":"Going to the crafting table","Hammadde kasasından malzeme alıyor":"Taking materials from the raw material chest","Tezgaha ulaşamıyor":"Can't reach the crafting table","Örse ulaşamıyor":"Can't reach the anvil","Hammadde kasasına ulaşamıyor":"Can't reach the raw material chest","Ürünü kasaya taşıyor":"Carrying the product to the chest","Hammadde":"Raw",
@@ -425,6 +434,7 @@ function i18nDom(){
 
 const N0=88,S0=704,OT=6,OB=48,NX=8,N=N0+2*OT+NX,S=N*8,SCO=S-NX*8,NCO=N-NX,CH=32,NC=S/CH,ZMIN=.55,ZMAX=3.5,TURN=7,WALK=24,R=8;
 const cv=document.getElementById('c'),ov=document.getElementById('ov'),ctx=ov.getContext('2d');
+let VID={fps:0,res:'hi',show:false};try{VID={...VID,...JSON.parse(localStorage.getItem('bt-video')||'{}')};}catch(_){} /* video ayarları */
 let dpr=1,VW=0,VH=0,baseA=3,zoom=1,zt=1,a=3,now=0;
 let seed=7;const rnd=()=>((seed=(seed*1664525+1013904223)>>>0)/4294967296);
 const clamp=(v,l,h)=>v<l?l:v>h?h:v;
@@ -3286,7 +3296,7 @@ function update(dt){
 function proj(sh){const sk=sh&&shake>0?(Math.random()-.5)*shake*a*4:0;
   return{X0:VW/2-(camx-camy)*a+sk,Y0:VH/2-(camx+camy)*a/2+a+sk*.5+offY};}
 function resize(){
-  dpr=Math.min(2,window.devicePixelRatio||1);VW=innerWidth;VH=innerHeight;
+  {const D0=Math.min(2,window.devicePixelRatio||1);dpr=VID.res==='hi'?D0:Math.min(D0,+VID.res||1);}VW=innerWidth;VH=innerHeight; /* video ayarı: çizim çözünürlüğü */
   cv.width=VW*dpr|0;cv.height=VH*dpr|0;
   ov.width=cv.width;ov.height=cv.height;if(gl)gl.viewport(0,0,cv.width,cv.height);
   baseA=clamp(VW/110,3,5.5);a=baseA*zoom;
@@ -4170,7 +4180,21 @@ addEventListener('pageshow',musBack);addEventListener('focus',musBack);
 setInterval(()=>{if(musOn&&musStarted&&!document.hidden&&(musEl.paused||(musCtx&&musCtx.state!=='running')))musPlay();},1500);
 addEventListener('pagehide',()=>saveGame());document.addEventListener('visibilitychange',()=>{if(document.hidden)saveGame();});
 let last=performance.now();
-function loop(t){if(innerWidth!==VW||innerHeight!==VH)resize(); /* açılışta ya da yan çevirmede kaçan boyut değişimi: çizim alanı ekranla eşitlenir, görüntü gerilmez */const dt=Math.min(.1,(t-last)/1000);last=t;if(!paused)update(dt);draw();hud();drawClock();requestAnimationFrame(loop);}
+let fpsN=0,fpsT=0,lastDraw=0;
+function loop(t){requestAnimationFrame(loop);
+  if(document.hidden){last=t;return;} /* sekme görünmüyorken çizim ve oyun durur */
+  if(VID.fps>0){const iv=1000/VID.fps,el=t-lastDraw;if(el<iv-1)return;lastDraw=el>iv*3?t:t-(el%iv);}else lastDraw=t; /* kare hızı sınırı */
+  if(innerWidth!==VW||innerHeight!==VH)resize(); /* açılışta ya da yan çevirmede kaçan boyut değişimi: çizim alanı ekranla eşitlenir, görüntü gerilmez */const dt=Math.min(.1,(t-last)/1000);last=t;if(!paused)update(dt);draw();hud();drawClock();
+  fpsN++;if(t-fpsT>=1000){if(VID.show)fpsEl.textContent=Math.round(fpsN*1000/(t-fpsT))+' FPS';fpsN=0;fpsT=t;}}
+const fpsEl=document.getElementById('fpsm');
+function applyVid(){try{localStorage.setItem('bt-video',JSON.stringify(VID));}catch(_){}fpsEl.classList.toggle('on',!!VID.show);document.getElementById('vfps').checked=!!VID.show;
+  for(const b of document.querySelectorAll('#vlim button'))b.classList.toggle('on',+b.dataset.v===+VID.fps);for(const b of document.querySelectorAll('#vres button'))b.classList.toggle('on',b.dataset.v===String(VID.res));resize();}
+document.getElementById('vtog').onclick=()=>{const v=document.getElementById('vset'),on=!v.classList.contains('on');v.classList.toggle('on',on);document.getElementById('vtog').textContent=(on?'▾ ':'▸ ')+T('Video ayarları');};
+document.getElementById('vfps').onchange=e=>{VID.show=e.target.checked;fpsEl.textContent='-- FPS';applyVid();};
+for(const b of document.querySelectorAll('#vlim button'))b.onclick=()=>{VID.fps=+b.dataset.v;applyVid();};
+for(const b of document.querySelectorAll('#vres button'))b.onclick=()=>{VID.res=b.dataset.v==='hi'?'hi':+b.dataset.v;applyVid();};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)last=performance.now();});
+applyVid();
 requestAnimationFrame(loop);
 }
 </script>
